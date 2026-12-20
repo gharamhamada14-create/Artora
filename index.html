@@ -1,134 +1,733 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#6d263d">
-<title>ARTORA — A World of Creativity</title>
-<style>
-:root{--wine:#702b43;--wine2:#8d435b;--cream:#f7f1e9;--ivory:#fffdf9;--beige:#e8d9c9;--gold:#b69a65;--rose:#d9b9bd;--ink:#382b2d;--muted:#88797a;--line:#e8ded5;--shadow:0 12px 35px #4c263018}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--ivory);color:var(--ink);border-radius:10px;padding:9px 12px}button:hover{border-color:var(--gold);background:#fff}button.primary{background:var(--wine);color:white;border-color:var(--wine)}button.active{background:#f0e2e2;border-color:var(--wine);color:var(--wine)}input,select{border:1px solid var(--line);background:#fffdf9;border-radius:8px;padding:8px;color:var(--ink);max-width:100%}.hidden{display:none!important}.top{height:64px;background:#fffdf9;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:10}.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:2px;color:var(--wine)}.tag{font:italic 11px Georgia;color:var(--gold);letter-spacing:1px}.topright{display:flex;gap:8px;align-items:center}.screen{min-height:calc(100vh - 64px)}.home{padding:54px 20px 70px;max-width:1100px;margin:auto;text-align:center}.hero{padding:38px 0 30px}.hero h1{font:clamp(42px,8vw,76px) Georgia,serif;color:var(--wine);letter-spacing:5px;margin:10px 0}.hero p{color:var(--muted);letter-spacing:3px;text-transform:uppercase;font-size:11px}.choicegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:780px;margin:30px auto}.choice{min-height:240px;border:1px solid #d9c7b8;border-radius:22px;background:linear-gradient(145deg,#fffdf9,#eee2d8);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:.2s}.choice:hover{transform:translateY(-4px);border-color:var(--gold)}.choice .symbol{font:48px Georgia;color:var(--gold)}.choice strong{font:26px Georgia;letter-spacing:3px;color:var(--wine)}.choice small{color:var(--muted)}.subtle{color:var(--muted);font-size:12px}.editor{height:calc(100vh - 64px);display:flex;flex-direction:column;min-height:600px}.toolbar{display:flex;align-items:center;gap:7px;padding:9px 12px;background:#fffdf9;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}.toolbar .spacer{flex:1}.workspace{display:grid;grid-template-columns:220px minmax(250px,1fr) 250px;gap:10px;padding:10px;min-height:0;flex:1}.panel{background:#fffdf9;border:1px solid var(--line);border-radius:13px;padding:12px;overflow:auto}.panel h3{font:16px Georgia;color:var(--wine);margin:2px 0 12px}.panel h4{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:16px 0 7px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tools button{font-size:12px;padding:8px 5px}.stage{background:#e9e1da;border:1px solid #ddd0c6;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:auto;position:relative;min-width:0}.paper{background:white;box-shadow:0 8px 28px #382b2d25;position:relative;flex:none;overflow:hidden}.paper canvas{display:block;touch-action:none;max-width:none}.paper.design{background:#fff}.stagehint{position:absolute;bottom:9px;left:12px;color:#8d8180;font-size:11px;pointer-events:none}.field{display:flex;flex-direction:column;gap:5px;margin:8px 0}.field label{font-size:11px;color:var(--muted)}.field input,.field select{width:100%}.swatches{display:flex;flex-wrap:wrap;gap:6px}.swatch{width:24px;height:24px;border-radius:50%;padding:0;border:2px solid white;box-shadow:0 0 0 1px #cdbfb3}.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.assetlist{display:grid;grid-template-columns:1fr 1fr;gap:6px}.assetlist button{font-size:12px}.layer{display:flex;align-items:center;justify-content:space-between;padding:7px;border:1px solid var(--line);border-radius:8px;margin:5px 0;font-size:12px}.notice{background:#f7eee8;border:1px solid #ead9ca;padding:10px;border-radius:10px;color:#71545a;font-size:12px}.gallery{max-width:1000px;margin:auto;padding:30px 20px}.gallery h2{font:30px Georgia;color:var(--wine)}.projectgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}.project{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}.project canvas{width:100%;height:120px;object-fit:contain;background:#f4eee8}.project p{margin:8px 0}.modalback{position:fixed;inset:0;background:#20151988;display:flex;align-items:center;justify-content:center;z-index:30;padding:15px}.modal{background:#fffdf9;border-radius:16px;padding:20px;max-width:420px;width:100%;box-shadow:var(--shadow)}.modal h3{font:22px Georgia;color:var(--wine)}.modal .field{margin:12px 0}.foot{color:var(--muted);font-size:11px;margin-top:35px}
-@media(max-width:850px){.workspace{grid-template-columns:175px minmax(180px,1fr);grid-template-rows:minmax(280px,1fr) auto}.rightpanel{grid-column:1/-1;max-height:170px}.editor{height:auto;min-height:calc(100vh - 64px)}.workspace{flex:1}.panel{padding:9px}.choice{min-height:190px}}
-@media(max-width:560px){.top{padding:0 12px}.topright button{padding:8px}.choicegrid{gap:12px}.choice{min-height:155px}.choice strong{font-size:20px}.choice .symbol{font-size:35px}.workspace{grid-template-columns:115px minmax(140px,1fr);gap:6px;padding:6px}.tools{grid-template-columns:1fr}.toolbar{padding:7px}.panel{font-size:12px}.panel h3{font-size:14px}.rightpanel{max-height:190px}.paper canvas{max-width:100%}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ARTORA — A World of Creativity</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #6A1B2E;
+      --burgundy-dark: #4A111F;
+      --cream: #F6EFE6;
+      --panel-bg: rgba(251, 246, 239, 0.92);
+      --gold: #C5A059;
+      --gold-border: rgba(197, 160, 89, 0.55);
+      --ivory: #FDFBF7;
+      --text-main: #4A1B26;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background-color: var(--cream);
+      background-image: radial-gradient(circle at top right, #FDF8F2 0%, #EFE4D6 60%, #E5D4C3 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .screen { display: none; min-height: 100vh; flex-direction: column; }
+    .screen.active { display: flex; }
+
+    /* ================= TOP HEADER ================= */
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      background: rgba(253, 250, 245, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--gold-border);
+      flex-wrap: wrap;
+      gap: 10px;
+      z-index: 20;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .logo-script { font-family: 'Great Vibes', cursive; font-size: 2.1rem; color: var(--burgundy); line-height: 1; }
+    .logo-sub { font-size: 0.75rem; font-style: italic; color: var(--burgundy); opacity: 0.85; }
+
+    .header-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--gold);
+      background: var(--ivory);
+      color: var(--burgundy);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.25s;
+    }
+    .pill-btn.active, .pill-btn:hover {
+      background: var(--burgundy);
+      color: var(--ivory);
+      border-color: var(--burgundy);
+    }
+
+    /* ================= HOME SCREEN ================= */
+    #home-screen {
+      justify-content: space-between;
+      background: radial-gradient(circle at 75% 20%, rgba(255,255,255,0.85) 0%, rgba(242,231,218,0.9) 55%, rgba(216,167,177,0.3) 100%);
+    }
+
+    .home-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero-title { font-family: 'Great Vibes', cursive; font-size: 5.5rem; color: var(--burgundy); line-height: 1; }
+    .hero-sub {
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--burgundy);
+      margin: 8px 0 32px;
+      letter-spacing: 1px;
+    }
+
+    .cards-grid { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; }
+    .ornate-box {
+      width: 230px;
+      height: 180px;
+      background: rgba(253, 249, 243, 0.9);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(106, 27, 46, 0.1), inset 0 0 0 4px var(--ivory), inset 0 0 0 5px var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: transform 0.3s;
+    }
+    .ornate-box:hover { transform: translateY(-4px); }
+    .ornate-box h2 { font-family: 'Cinzel', serif; font-size: 1.5rem; color: var(--burgundy); letter-spacing: 2px; }
+
+    .home-footer { text-align: center; padding: 18px; font-style: italic; font-size: 1.2rem; color: var(--burgundy); }
+
+    /* ================= WORKSPACE LAYOUT (PAINT & DESIGN) ================= */
+    .workspace-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 150px 1fr 250px;
+      gap: 12px;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(106, 27, 46, 0.05);
+      overflow-y: auto;
+    }
+
+    .panel-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      border-bottom: 1px solid var(--gold-border);
+      padding-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tool-btn {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--burgundy);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tool-btn.active, .tool-btn:hover {
+      background: var(--burgundy);
+      color: var(--ivory);
+    }
+
+    /* Canvas Area */
+    .canvas-stage {
+      background: #EAE0D5;
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: auto;
+      padding: 16px;
+    }
+
+    canvas {
+      background-color: #FCF9F2;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      border: 1px solid var(--gold);
+      touch-action: none;
+      max-width: 100%;
+      cursor: crosshair;
+    }
+
+    /* Paper Textures */
+    .paper-watercolor { background-image: radial-gradient(rgba(197,160,89,0.08) 1px, transparent 0); background-size: 8px 8px; }
+    .paper-canson { background-image: linear-gradient(45deg, rgba(0,0,0,0.02) 25%, transparent 25%); background-size: 4px 4px; }
+    .paper-kraft { background-color: #D8C3A5 !important; }
+    .paper-black { background-color: #231F20 !important; }
+
+    /* Color Swatches */
+    .swatches-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .swatch {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1.5px solid #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+    .swatch.selected { transform: scale(1.18); border-color: var(--burgundy); }
+
+    .control-row { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; font-weight: 600; }
+    input[type="range"] { accent-color: var(--burgundy); width: 100%; }
+    select, input[type="text"] {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
+      background: var(--ivory);
+      color: var(--burgundy);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--panel-bg);
+      border-top: 1px solid var(--gold-border);
+      flex-wrap: wrap;
+    }
+
+    /* Design Elements Grid */
+    .elements-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .element-item {
+      background: var(--ivory);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .element-item:hover { background: var(--burgundy); color: #fff; }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      padding: 24px;
+    }
+    .gallery-card {
+      background: var(--ivory);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .gallery-card img { width: 100%; height: 150px; object-fit: contain; background: #f5efe6; border-radius: 8px; }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 850px) {
+      .workspace-body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+      }
+      .panel { flex-direction: row; flex-wrap: wrap; max-height: 160px; }
+      .tool-btn { width: auto; padding: 6px 12px; }
+    }
+  </style>
 </head>
 <body>
-<header class="top">
- <div><div class="brand">ARTORA</div><div class="tag">A World of Creativity</div></div>
- <div class="topright"><button id="galleryBtn">My Gallery</button><button id="homeBtn">Home</button></div>
-</header>
-<main id="home" class="screen home">
- <section class="hero"><h1>ARTORA</h1><p>A World of Creativity</p><div class="subtle">Create something beautiful, your way.</div></section>
- <div class="choicegrid">
-  <button class="choice" id="openDesign"><span class="symbol">✧</span><strong>DESIGN</strong><small>Design • Create • Express</small></button>
-  <button class="choice" id="openPaint"><span class="symbol">✿</span><strong>PAINT</strong><small>Draw • Explore • Paint</small></button>
- </div>
- <div class="foot">Your creative space • ARTORA</div>
-</main>
-<section id="setup" class="screen home hidden">
- <h2 style="font:30px Georgia;color:var(--wine)">Prepare Your Artwork</h2>
- <div class="choicegrid" style="max-width:720px">
-  <div class="panel" style="text-align:left"><h3>1. Sketch & Canvas</h3>
-   <div class="field"><label>Choose a sketch or image</label><input type="file" id="sketchFile" accept="image/*"></div>
-   <div class="field"><label>Canvas size</label><select id="paperSize"><option value="800,1000">Portrait</option><option value="1100,800">Landscape</option><option value="900,900">Square</option><option value="700,900">Custom-like</option></select></div>
-   <div class="field"><label>Paper texture</label><select id="paperType"><option>Smooth Canson</option><option>Rough Canson</option><option>Watercolor Paper</option><option>Bristol</option><option>Canvas Texture</option><option>Kraft</option><option>Cream</option><option>White</option><option>Black</option><option>Gray</option></select></div>
-  </div>
-  <div class="panel" style="text-align:left"><h3>2. Medium & Palette</h3>
-   <div class="field"><label>Painting medium</label><select id="medium"><option>Gouache</option><option>Watercolor</option><option>Acrylic</option><option>Oil Paint</option><option>Colored Pencil</option><option>Wax Crayon</option><option>Pastel</option><option>Charcoal</option><option>Marker</option><option>Gel Pen</option></select></div>
-   <div class="field"><label>Canvas background</label><input type="color" id="paperColor" value="#ffffff"></div>
-   <div class="field"><label>Orientation</label><select id="orientation"><option>Portrait</option><option>Landscape</option></select></div>
-  </div>
- </div>
- <div class="panel" style="max-width:720px;margin:0 auto;text-align:left"><h3>3. Brush & Tools</h3>
-  <div class="row"><div class="field"><label>Brush type</label><select id="brushType"><option>Round</option><option>Flat</option><option>Square</option><option>Angled</option><option>Fine Detail</option><option>Wide</option><option>Soft</option><option>Texture</option></select></div>
-  <div class="field"><label>Brush size</label><input id="initialSize" type="range" min="1" max="70" value="12"></div></div>
-  <button class="primary" id="startPaint">Create Paint Canvas</button>
- </div>
-</section>
-<section id="editor" class="editor hidden">
- <div class="toolbar">
-  <button id="backEditor">← Back</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">+</button>
-  <span class="spacer"></span><button id="save">Save</button><button id="export">Export PNG</button><button id="fullscreen">Fullscreen</button>
- </div>
- <div class="workspace">
-  <aside class="panel leftpanel">
-   <h3 id="modeTitle">Tools</h3>
-   <div class="tools" id="toolButtons">
-    <button data-tool="select">Select</button><button data-tool="move">Move</button><button data-tool="brush">Brush</button><button data-tool="eraser">Eraser</button><button data-tool="blend">Blend</button><button data-tool="line">Line</button><button data-tool="rectangle">Rectangle</button><button data-tool="circle">Circle</button><button data-tool="fill">Fill</button><button data-tool="text">Text</button><button data-tool="image">Add Image</button><button data-tool="eyedropper">Eyedropper</button>
-   </div>
-   <h4>Brush settings</h4>
-   <div class="field"><label>Brush style</label><select id="brushStyle"><option>Round</option><option>Flat</option><option>Square</option><option>Angled</option><option>Fine Detail</option><option>Wide</option><option>Soft</option><option>Texture</option></select></div>
-   <div class="field"><label>Size</label><input id="brushSize" type="range" min="1" max="100" value="12"></div>
-   <div class="field"><label>Opacity</label><input id="opacity" type="range" min="5" max="100" value="100"></div>
-   <div class="field"><label>Density</label><input id="density" type="range" min="1" max="100" value="85"></div>
-   <div class="field"><label>Smoothing</label><input id="smoothing" type="range" min="0" max="100" value="30"></div>
-   <div class="field"><label>Tool action</label><select id="toolAction"><option>Draw</option><option>Erase</option><option>Blend (soft approximation)</option></select></div>
-  </aside>
-  <div class="stage" id="stage"><div class="paper" id="paper"><canvas id="art" width="800" height="1000"></canvas></div><div class="stagehint">ARTORA canvas • Use your finger, mouse or stylus</div></div>
-  <aside class="panel rightpanel">
-   <h3>Properties & Library</h3>
-   <div class="field"><label>Search design library</label><input id="assetSearch" placeholder="Search flowers, Ramadan, frames..."></div>
-   <div class="assetlist" id="assets">
-    <button data-asset="Flower">Flower</button><button data-asset="Leaf">Leaf</button><button data-asset="Star">Star</button><button data-asset="Moon">Moon</button><button data-asset="Lantern">Lantern</button><button data-asset="Heart">Heart</button><button data-asset="Circle">Circle</button><button data-asset="Frame">Frame</button><button data-asset="Ramadan">Ramadan</button><button data-asset="Eid">Eid</button><button data-asset="Cloud">Cloud</button><button data-asset="Sparkle">Sparkle</button>
-   </div>
-   <h4>Color</h4><div class="row"><input type="color" id="color" value="#702b43"><input id="hex" value="#702b43" aria-label="HEX color"></div>
-   <div class="swatches" id="swatches"></div>
-   <h4>Layers</h4><div class="row"><button id="addLayer">+ Add layer</button><button id="clearCanvas">Clear</button></div><div id="layers"><div class="layer">Layer 1 <span>Visible</span></div></div>
-   <div class="notice" style="margin-top:10px">This starter version saves artwork on this device. Keep a PNG export as a backup.</div>
-  </aside>
- </div>
-</section>
-<section id="gallery" class="gallery hidden"><h2>My Gallery</h2><p class="subtle">Your saved ARTORA projects on this device.</p><div id="projects" class="projectgrid"></div></section>
-<div id="modalBack" class="modalback hidden"><div class="modal"><h3 id="modalTitle">Add text</h3><div class="field"><label id="modalLabel">Text</label><input id="modalInput" placeholder="Write something..."></div><div class="row"><button id="modalCancel">Cancel</button><button class="primary" id="modalOK">Add</button></div></div></div>
-<input type="file" id="imageInput" accept="image/*" class="hidden">
-<script>
-(()=> {
- const $=id=>document.getElementById(id);
- const views=['home','setup','editor','gallery']; let mode='design',tool='brush',zoom=1,history=[],redoStack=[],drawing=false,last=null,start=null,projectName='Untitled Artwork',layerCount=1;
- const canvas=$('art'),ctx=canvas.getContext('2d',{willReadFrequently:true});
- const show=id=>{views.forEach(v=>$(v).classList.toggle('hidden',v!==id));};
- const palette=['#702b43','#8d435b','#b69a65','#d9b9bd','#f2e4dc','#382b2d','#ffffff','#111111','#d97858','#e8b85d','#6f8a76','#7896ad','#b9a0c7','#e9c7a8'];
- palette.forEach(c=>{let b=document.createElement('button');b.className='swatch';b.style.background=c;b.title=c;b.onclick=()=>setColor(c);$('swatches').append(b)});
- function setColor(c){$('color').value=c;$('hex').value=c}
- $('color').oninput=e=>$('hex').value=e.target.value;
- $('hex').onchange=e=>{if(/^#[0-9a-f]{6}$/i.test(e.target.value))$('color').value=e.target.value};
- function snapshot(){try{history.push(ctx.getImageData(0,0,canvas.width,canvas.height));if(history.length>30)history.shift();redoStack=[]}catch(e){}}
- function restore(data){ctx.putImageData(data,0,0)}
- function initCanvas(w=800,h=1000,bg='#ffffff'){canvas.width=w;canvas.height=h;ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);history=[];redoStack=[];snapshot();$('paper').style.width=Math.min(w,window.innerWidth*.65)+'px';$('paper').style.height='auto';canvas.style.width='100%';canvas.style.height='auto';}
- function openEditor(m){mode=m;$('modeTitle').textContent=m==='paint'?'Paint Studio':'Design Studio';$('toolAction').value='Draw';initCanvas();show('editor');$('paper').classList.toggle('design',m==='design')}
- $('openDesign').onclick=()=>openEditor('design');
- $('openPaint').onclick=()=>{show('setup')};
- $('startPaint').onclick=()=>{let [w,h]=$('paperSize').value.split(',').map(Number);if($('orientation').value==='Landscape'&&h>w)[w,h]=[h,w];if($('orientation').value==='Portrait'&&w>h)[w,h]=[h,w];openEditor('paint');initCanvas(w,h,$('paperColor').value);$('brushStyle').value=$('brushType').value;$('brushSize').value=$('initialSize').value;const f=$('sketchFile').files[0];if(f){let img=new Image();img.onload=()=>{snapshot();ctx.globalAlpha=.85;ctx.drawImage(img,0,0,canvas.width,canvas.height);ctx.globalAlpha=1;snapshot()};img.src=URL.createObjectURL(f)}};
- $('homeBtn').onclick=()=>show('home');$('galleryBtn').onclick=()=>{renderGallery();show('gallery')};
- $('backEditor').onclick=()=>show('home');
- $('toolButtons').addEventListener('click',e=>{let b=e.target.closest('[data-tool]');if(!b)return;tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));if(tool==='image')$('imageInput').click();if(tool==='text')askText();});
- function point(e){let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
- function settings(){ctx.lineWidth=+$('brushSize').value;ctx.globalAlpha=+$('opacity').value/100;ctx.lineCap=$('brushStyle').value==='Square'?'square':'round';ctx.lineJoin='round';ctx.strokeStyle=$('color').value;ctx.fillStyle=$('color').value}
- canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;last=point(e);start=last;snapshot();settings();if(tool==='fill'){ctx.globalAlpha=1;ctx.fillStyle=$('color').value;ctx.fillRect(0,0,canvas.width,canvas.height);drawing=false;return}if(tool==='brush'||tool==='eraser'||tool==='blend'){ctx.beginPath();ctx.arc(last.x,last.y,Math.max(1,ctx.lineWidth/2),0,Math.PI*2);ctx.fillStyle=tool==='eraser'?'#ffffff':$('color').value;ctx.fill();}});
- canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();let p=point(e);settings();if(tool==='brush'||tool==='eraser'||tool==='blend'){ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.globalCompositeOperation=tool==='eraser'?'destination-out':'source-over';ctx.strokeStyle=tool==='eraser'?'rgba(0,0,0,1)':$('color').value;ctx.globalAlpha=tool==='blend'?.18:+$('opacity').value/100;ctx.stroke();ctx.globalCompositeOperation='source-over'}last=p});
- function finish(e){if(!drawing)return;drawing=false;let p=point(e);settings();ctx.globalAlpha=1;if(tool==='line'||tool==='rectangle'||tool==='circle'){ctx.beginPath();if(tool==='line'){ctx.moveTo(start.x,start.y);ctx.lineTo(p.x,p.y);ctx.stroke()}else if(tool==='rectangle'){ctx.strokeRect(start.x,start.y,p.x-start.x,p.y-start.y)}else{let rx=(p.x-start.x)/2,ry=(p.y-start.y)/2;ctx.ellipse(start.x+rx,start.y+ry,Math.abs(rx),Math.abs(ry),0,0,Math.PI*2);ctx.stroke()}}snapshot()}
- canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);
- $('undo').onclick=()=>{if(history.length>1){redoStack.push(history.pop());restore(history[history.length-1])}};
- $('redo').onclick=()=>{if(redoStack.length){let d=redoStack.pop();history.push(d);restore(d)}};
- $('zoomIn').onclick=()=>setZoom(zoom*1.1);$('zoomOut').onclick=()=>setZoom(zoom/1.1);
- function setZoom(z){zoom=Math.max(.3,Math.min(2.5,z));$('zoomLabel').textContent=Math.round(zoom*100)+'%';$('paper').style.transform=`scale(${zoom})`; }
- $('fullscreen').onclick=()=>{let el=$('stage');if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()};
- $('clearCanvas').onclick=()=>{if(confirm('Clear the current canvas?')){snapshot();ctx.clearRect(0,0,canvas.width,canvas.height);snapshot()}};
- $('addLayer').onclick=()=>{$('layers').insertAdjacentHTML('beforeend',`<div class="layer">Layer ${++layerCount} <span>Visible</span></div>`)};
- function askText(){ $('modalTitle').textContent='Add text';$('modalLabel').textContent='Text';$('modalInput').value='';$('modalBack').classList.remove('hidden');$('modalOK').onclick=()=>{let t=$('modalInput').value.trim();if(t){snapshot();ctx.globalAlpha=1;ctx.fillStyle=$('color').value;ctx.font=`${Math.max(20,+$('brushSize').value*2)}px Georgia`;ctx.fillText(t,canvas.width*.12,canvas.height*.5);snapshot()}$('modalBack').classList.add('hidden')}}
- $('modalCancel').onclick=()=>$('modalBack').classList.add('hidden');
- $('imageInput').onchange=e=>{let f=e.target.files[0];if(!f)return;let img=new Image();img.onload=()=>{snapshot();let scale=Math.min(canvas.width/img.width,canvas.height/img.height);ctx.drawImage(img,0,0,img.width*scale,img.height*scale);snapshot();URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f);e.target.value=''};
- $('assets').addEventListener('click',e=>{let b=e.target.closest('[data-asset]');if(!b)return;let name=b.dataset.asset;snapshot();ctx.save();ctx.fillStyle=$('color').value;ctx.strokeStyle=$('color').value;ctx.lineWidth=5;let x=canvas.width/2,y=canvas.height/2,s=Math.min(canvas.width,canvas.height)*.12;
-  if(name==='Circle'){ctx.beginPath();ctx.arc(x,y,s,0,Math.PI*2);ctx.stroke()}else if(name==='Flower'){for(let i=0;i<8;i++){let a=i*Math.PI/4;ctx.beginPath();ctx.ellipse(x+Math.cos(a)*s*.8,y+Math.sin(a)*s*.8,s*.48,s*.25,a,0,Math.PI*2);ctx.fill()}ctx.beginPath();ctx.arc(x,y,s*.25,0,Math.PI*2);ctx.fill()}else if(name==='Star'||name==='Sparkle'){ctx.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,r=i%2?s*.45:s;let px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.closePath();ctx.fill()}else if(name==='Moon'){ctx.beginPath();ctx.arc(x,y,s,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(x+s*.45,y-s*.25,s*.85,0,Math.PI*2);ctx.fill()}else if(name==='Heart'){ctx.font=`${s*2.2}px Georgia`;ctx.fillText('♥',x-s*.8,y+s*.7)}else if(name==='Lantern'||name==='Ramadan'||name==='Eid'||name==='Frame'||name==='Leaf'||name==='Cloud'){ctx.strokeRect(x-s*.65,y-s,s*1.3,s*2);ctx.beginPath();ctx.moveTo(x-s*.4,y-s);ctx.lineTo(x,y-s*1.35);ctx.lineTo(x+s*.4,y-s);ctx.stroke();ctx.fillText(name,x-s*.5,y+s*1.4)}ctx.restore();snapshot();
- });
- $('assetSearch').oninput=e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('[data-asset]').forEach(b=>b.classList.toggle('hidden',!b.dataset.asset.toLowerCase().includes(q)))};
- function save(){let title=prompt('Name your artwork',projectName);if(title===null)return;projectName=title||'Untitled Artwork';let item={id:Date.now(),title:projectName,mode,data:canvas.toDataURL('image/png'),width:canvas.width,height:canvas.height,date:new Date().toISOString()};let arr=JSON.parse(localStorage.getItem('artoraProjects')||'[]');arr.unshift(item);localStorage.setItem('artoraProjects',JSON.stringify(arr.slice(0,30)));alert('Saved on this device.')}
- $('save').onclick=save;
- $('export').onclick=()=>{let a=document.createElement('a');a.download=(projectName||'ARTORA-artwork')+'.png';a.href=canvas.toDataURL('image/png');a.click()};
- function renderGallery(){let arr=JSON.parse(localStorage.getItem('artoraProjects')||'[]');$('projects').innerHTML='';if(!arr.length){$('projects').innerHTML='<p class="subtle">No saved projects yet. Open DESIGN or PAINT and press Save.</p>';return}arr.forEach(p=>{let d=document.createElement('div');d.className='project';let im=document.createElement('img');im.src=p.data;im.style.width='100%';im.style.height='120px';im.style.objectFit='contain';d.append(im);let title=document.createElement('p');title.textContent=p.title;d.append(title);let b=document.createElement('button');b.textContent='Open preview';b.onclick=()=>{let w=window.open();if(w){w.document.write(`<title>${p.title}</title><img style="max-width:100%;height:auto" src="${p.data}">`)}};d.append(b);let del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(confirm('Delete this saved project?')){localStorage.setItem('artoraProjects',JSON.stringify(arr.filter(x=>x.id!==p.id)));renderGallery()}};d.append(del);$('projects').append(d)})}
- window.addEventListener('resize',()=>{if(!$('editor').classList.contains('hidden')){$('paper').style.width=Math.min(canvas.width,window.innerWidth*.65)+'px'}});
- // Start with an empty white artwork; all drawing is local to this browser.
- show('home');
-})();
-</script>
-</body></html>
+
+  <!-- ================= 1. HOME SCREEN ================= -->
+  <section id="home-screen" class="screen active">
+    <header class="app-header">
+      <div class="brand-group" onclick="navTo('home-screen')">
+        <span class="logo-script">Artora</span>
+      </div>
+      <div class="header-nav">
+        <button class="pill-btn" onclick="openGallery()">🖼️ My Gallery</button>
+        <button class="pill-btn active" onclick="navTo('home-screen')">🏠 Home</button>
+      </div>
+    </header>
+
+    <div class="home-center">
+      <h1 class="hero-title">Artora</h1>
+      <p class="hero-sub">Create &bull; Design &bull; Paint</p>
+
+      <div class="cards-grid">
+        <div class="ornate-box">
+          <h2>DESIGN</h2>
+          <button class="pill-btn active" onclick="navTo('design-screen')">Start Designing &rsaquo;</button>
+        </div>
+        <div class="ornate-box">
+          <h2>PAINT</h2>
+          <button class="pill-btn active" onclick="navTo('paint-screen')">Start Painting &rsaquo;</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="home-footer">A World of Creativity</footer>
+  </section>
+
+  <!-- ================= 2. PAINT STUDIO ================= -->
+  <section id="paint-screen" class="screen">
+    <header class="app-header">
+      <div class="brand-group" onclick="navTo('home-screen')">
+        <span class="logo-script">Artora</span>
+        <span class="logo-sub">Paint Studio</span>
+      </div>
+      <div class="header-nav">
+        <button class="pill-btn active">🖌️ Paint</button>
+        <button class="pill-btn" onclick="navTo('design-screen')">✨ Design</button>
+        <button class="pill-btn" onclick="saveArtwork('paintCanvas', 'Painting')">💾 Save Project</button>
+        <button class="pill-btn" onclick="exportArtwork('paintCanvas')">⬇️ Export</button>
+      </div>
+    </header>
+
+    <div class="workspace-body">
+      <!-- Left Tools -->
+      <aside class="panel">
+        <div class="panel-title">Tools</div>
+        <button class="tool-btn active" id="tool-brush" onclick="setPaintTool('brush')">🖌️ Brush</button>
+        <button class="tool-btn" id="tool-eraser" onclick="setPaintTool('eraser')">🧽 Eraser</button>
+        <button class="tool-btn" onclick="clearPaintCanvas()">🗑️ Clear</button>
+        <button class="tool-btn" onclick="undoPaint()">↩️ Undo</button>
+      </aside>
+
+      <!-- Center Canvas -->
+      <main class="canvas-stage">
+        <canvas id="paintCanvas" width="600" height="450" class="paper-watercolor"></canvas>
+      </main>
+
+      <!-- Right Colors & Brush Settings -->
+      <aside class="panel">
+        <div class="panel-title">Colors</div>
+        <div class="swatches-grid" id="paintSwatches"></div>
+        <input type="color" id="customColorPicker" value="#6A1B2E" onchange="selectColor(this.value)" style="width:100%; height:32px; border:none; cursor:pointer;" />
+
+        <div class="panel-title" style="margin-top:8px;">Brush & Medium</div>
+        <div class="control-row">
+          <label>Color Medium:</label>
+          <select id="mediumSelect" onchange="updateMedium()">
+            <option value="gouache">Gouache (Opaque)</option>
+            <option value="watercolor">Watercolor (Soft)</option>
+            <option value="oil">Oil Paint (Rich)</option>
+            <option value="pastel">Pastel (Chalky)</option>
+            <option value="pencil">Colored Pencil</option>
+          </select>
+        </div>
+
+        <div class="control-row">
+          <label>Size: <span id="sizeVal">14</span> px</label>
+          <input type="range" id="brushSize" min="1" max="60" value="14" oninput="document.getElementById('sizeVal').innerText=this.value">
+        </div>
+
+        <div class="control-row">
+          <label>Opacity: <span id="opacityVal">100</span>%</label>
+          <input type="range" id="brushOpacity" min="10" max="100" value="100" oninput="document.getElementById('opacityVal').innerText=this.value">
+        </div>
+      </aside>
+    </div>
+
+    <div class="bottom-bar">
+      <label>Paper:
+        <select id="paperSelect" onchange="changePaper(this.value)">
+          <option value="paper-watercolor">Watercolor Paper</option>
+          <option value="paper-canson">Canson Fine Grain</option>
+          <option value="paper-kraft">Kraft Paper</option>
+          <option value="paper-black">Black Paper</option>
+        </select>
+      </label>
+      <button class="pill-btn" onclick="navTo('home-screen')">🏠 Home</button>
+    </div>
+  </section>
+
+  <!-- ================= 3. DESIGN EDITOR ================= -->
+  <section id="design-screen" class="screen">
+    <header class="app-header">
+      <div class="brand-group" onclick="navTo('home-screen')">
+        <span class="logo-script">Artora</span>
+        <span class="logo-sub">Design Editor</span>
+      </div>
+      <div class="header-nav">
+        <button class="pill-btn" onclick="navTo('paint-screen')">🖌️ Paint</button>
+        <button class="pill-btn active">✨ Design</button>
+        <button class="pill-btn" onclick="saveArtwork('designCanvas', 'Design')">💾 Save Project</button>
+        <button class="pill-btn" onclick="exportArtwork('designCanvas')">⬇️ Export</button>
+      </div>
+    </header>
+
+    <div class="workspace-body">
+      <!-- Left Search & Elements -->
+      <aside class="panel" style="min-width: 180px;">
+        <div class="panel-title">Search Elements</div>
+        <input type="text" id="elementSearch" placeholder="Ramadan, Flowers..." oninput="filterElements(this.value)">
+        <div class="elements-grid" id="elementsGrid"></div>
+        <button class="pill-btn" onclick="addDesignText()" style="margin-top:8px; justify-content:center;">➕ Add Text</button>
+      </aside>
+
+      <!-- Center Design Canvas -->
+      <main class="canvas-stage">
+        <canvas id="designCanvas" width="550" height="450"></canvas>
+      </main>
+
+      <!-- Right Properties -->
+      <aside class="panel">
+        <div class="panel-title">Properties</div>
+        <div class="control-row">
+          <label>Background Color:</label>
+          <input type="color" value="#FCF9F2" onchange="setDesignBg(this.value)" style="width:100%; height:34px;">
+        </div>
+        <div class="control-row">
+          <label>Element Color:</label>
+          <input type="color" id="designItemColor" value="#6A1B2E" onchange="recolorSelected(this.value)" style="width:100%; height:34px;">
+        </div>
+        <button class="tool-btn" onclick="deleteSelectedDesign()">🗑️ Delete Selected</button>
+        <button class="tool-btn" onclick="clearDesignCanvas()">🧹 Clear Canvas</button>
+      </aside>
+    </div>
+
+    <div class="bottom-bar">
+      <span>Tap any element on left to add &bull; Drag on canvas to move</span>
+      <button class="pill-btn" onclick="navTo('home-screen')">🏠 Home</button>
+    </div>
+  </section>
+
+  <!-- ================= 4. MY GALLERY ================= -->
+  <section id="gallery-screen" class="screen">
+    <header class="app-header">
+      <div class="brand-group" onclick="navTo('home-screen')">
+        <span class="logo-script">Artora</span>
+        <span class="logo-sub">My Gallery</span>
+      </div>
+      <button class="pill-btn" onclick="navTo('home-screen')">🏠 Back to Home</button>
+    </header>
+    <div class="gallery-grid" id="galleryContainer"></div>
+  </section>
+
+  <script>
+    /* ================= NAVIGATION ================= */
+    function navTo(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+    }
+
+    /* ================= PAINT ENGINE ================= */
+    const pCanvas = document.getElementById('paintCanvas');
+    const pCtx = pCanvas.getContext('2d');
+    let painting = false;
+    let currentTool = 'brush';
+    let currentColor = '#6A1B2E';
+    let paintHistory = [];
+
+    const paletteColors = [
+      '#6A1B2E', '#A83248', '#D88C9A', '#8E5572', '#4A6FA5', '#2E5A44',
+      '#7B9E6B', '#E0A458', '#C5A059', '#8C5A3C', '#3B282C', '#1C1C1C',
+      '#F6EFE6', '#E5D4C3', '#D4A373', '#9E2A2B', '#335C67', '#FFFFFF'
+    ];
+
+    const swatchesContainer = document.getElementById('paintSwatches');
+    paletteColors.forEach((col, idx) => {
+      const div = document.createElement('div');
+      div.className = 'swatch' + (idx === 0 ? ' selected' : '');
+      div.style.backgroundColor = col;
+      div.onclick = () => {
+        document.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected'));
+        div.classList.add('selected');
+        selectColor(col);
+      };
+      swatchesContainer.appendChild(div);
+    });
+
+    function selectColor(col) {
+      currentColor = col;
+      document.getElementById('customColorPicker').value = col;
+      setPaintTool('brush');
+    }
+
+    function setPaintTool(tool) {
+      currentTool = tool;
+      document.getElementById('tool-brush').classList.toggle('active', tool === 'brush');
+      document.getElementById('tool-eraser').classList.toggle('active', tool === 'eraser');
+    }
+
+    function changePaper(paperClass) {
+      pCanvas.className = paperClass;
+    }
+
+    function savePaintState() {
+      if (paintHistory.length > 15) paintHistory.shift();
+      paintHistory.push(pCanvas.toDataURL());
+    }
+
+    function undoPaint() {
+      if (paintHistory.length > 0) {
+        const img = new Image();
+        img.src = paintHistory.pop();
+        img.onload = () => {
+          pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+          pCtx.drawImage(img, 0, 0);
+        };
+      }
+    }
+
+    function clearPaintCanvas() {
+      savePaintState();
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+    }
+
+    function getPos(e, canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      savePaintState();
+      painting = true;
+      draw(e);
+    }
+
+    function endDraw() {
+      painting = false;
+      pCtx.beginPath();
+    }
+
+    function draw(e) {
+      if (!painting) return;
+      e.preventDefault();
+      const pos = getPos(e, pCanvas);
+      const size = document.getElementById('brushSize').value;
+      const opacity = document.getElementById('brushOpacity').value / 100;
+      const medium = document.getElementById('mediumSelect').value;
+
+      pCtx.lineWidth = size;
+      pCtx.lineCap = 'round';
+      pCtx.lineJoin = 'round';
+
+      if (currentTool === 'eraser') {
+        pCtx.globalCompositeOperation = 'destination-out';
+        pCtx.globalAlpha = 1;
+      } else {
+        pCtx.globalCompositeOperation = 'source-over';
+        pCtx.strokeStyle = currentColor;
+        pCtx.globalAlpha = medium === 'watercolor' ? opacity * 0.35 : opacity;
+        pCtx.shadowBlur = medium === 'pastel' || medium === 'watercolor' ? size * 0.4 : 0;
+        pCtx.shadowColor = currentColor;
+      }
+
+      pCtx.lineTo(pos.x, pos.y);
+      pCtx.stroke();
+      pCtx.beginPath();
+      pCtx.moveTo(pos.x, pos.y);
+    }
+
+    pCanvas.addEventListener('mousedown', startDraw);
+    pCanvas.addEventListener('mouseup', endDraw);
+    pCanvas.addEventListener('mousemove', draw);
+    pCanvas.addEventListener('touchstart', startDraw, { passive: false });
+    pCanvas.addEventListener('touchend', endDraw);
+    pCanvas.addEventListener('touchmove', draw, { passive: false });
+
+    /* ================= DESIGN ENGINE ================= */
+    const dCanvas = document.getElementById('designCanvas');
+    const dCtx = dCanvas.getContext('2d');
+    let designBg = '#FCF9F2';
+    let designItems = [];
+    let selectedIdx = -1;
+    let isDragging = false;
+
+    const libraryElements = [
+      { icon: '🌹', tags: 'flowers rose ورد' },
+      { icon: '🌸', tags: 'flowers blossom زهور' },
+      { icon: '🌿', tags: 'flowers leaves أوراق' },
+      { icon: '🌙', tags: 'ramadan crescent هلال رمضان' },
+      { icon: '🏮', tags: 'ramadan lantern فانوس رمضان' },
+      { icon: '🕌', tags: 'ramadan mosque مسجد' },
+      { icon: '✨', tags: 'stars sparkles نجوم' },
+      { icon: '👑', tags: 'ornament gold تاج زخرفة' },
+      { icon: '🤍', tags: 'shapes heart قلب' },
+      { icon: '⭐', tags: 'shapes star نجمة' },
+      { icon: '🎀', tags: 'ornament ribbon فيونكة' },
+      { icon: '🖼️', tags: 'frames إطار' }
+    ];
+
+    function renderLibrary(items) {
+      const grid = document.getElementById('elementsGrid');
+      grid.innerHTML = '';
+      items.forEach(el => {
+        const btn = document.createElement('div');
+        btn.className = 'element-item';
+        btn.innerText = el.icon;
+        btn.onclick = () => {
+          designItems.push({ text: el.icon, x: 240, y: 220, size: 54, color: '#6A1B2E', isText: false });
+          selectedIdx = designItems.length - 1;
+          renderDesign();
+        };
+        grid.appendChild(btn);
+      });
+    }
+    renderLibrary(libraryElements);
+
+    function filterElements(q) {
+      const term = q.toLowerCase();
+      renderLibrary(libraryElements.filter(el => el.tags.includes(term)));
+    }
+
+    function addDesignText() {
+      const txt = prompt('Enter text (Arabic or English):', 'Artora');
+      if (txt) {
+        designItems.push({ text: txt, x: 200, y: 220, size: 36, color: document.getElementById('designItemColor').value, isText: true });
+        selectedIdx = designItems.length - 1;
+        renderDesign();
+      }
+    }
+
+    function setDesignBg(col) { designBg = col; renderDesign(); }
+    function recolorSelected(col) {
+      if (selectedIdx >= 0) {
+        designItems[selectedIdx].color = col;
+        renderDesign();
+      }
+    }
+    function deleteSelectedDesign() {
+      if (selectedIdx >= 0) {
+        designItems.splice(selectedIdx, 1);
+        selectedIdx = -1;
+        renderDesign();
+      }
+    }
+    function clearDesignCanvas() { designItems = []; selectedIdx = -1; renderDesign(); }
+
+    function renderDesign() {
+      dCtx.fillStyle = designBg;
+      dCtx.fillRect(0, 0, dCanvas.width, dCanvas.height);
+
+      designItems.forEach((item, idx) => {
+        dCtx.font = `${item.size}px 'Cormorant Garamond', serif`;
+        dCtx.fillStyle = item.color;
+        dCtx.textAlign = 'center';
+        dCtx.fillText(item.text, item.x, item.y);
+
+        if (idx === selectedIdx) {
+          dCtx.strokeStyle = '#C5A059';
+          dCtx.lineWidth = 1.5;
+          dCtx.strokeRect(item.x - 50, item.y - item.size, 100, item.size + 14);
+        }
+      });
+    }
+    renderDesign();
+
+    dCanvas.addEventListener('mousedown', startDrag);
+    dCanvas.addEventListener('touchstart', startDrag, { passive: false });
+    dCanvas.addEventListener('mousemove', onDrag);
+    dCanvas.addEventListener('touchmove', onDrag, { passive: false });
+    dCanvas.addEventListener('mouseup', () => isDragging = false);
+    dCanvas.addEventListener('touchend', () => isDragging = false);
+
+    function startDrag(e) {
+      e.preventDefault();
+      const pos = getPos(e, dCanvas);
+      selectedIdx = designItems.findIndex(it => Math.abs(it.x - pos.x) < 55 && Math.abs(it.y - pos.y) < 55);
+      if (selectedIdx >= 0) isDragging = true;
+      renderDesign();
+    }
+
+    function onDrag(e) {
+      if (!isDragging || selectedIdx < 0) return;
+      e.preventDefault();
+      const pos = getPos(e, dCanvas);
+      designItems[selectedIdx].x = pos.x;
+      designItems[selectedIdx].y = pos.y;
+      renderDesign();
+    }
+
+    /* ================= SAVE & GALLERY ================= */
+    function saveArtwork(canvasId, type) {
+      const canvas = document.getElementById(canvasId);
+      const dataUrl = canvas.toDataURL('image/png');
+      const saved = JSON.parse(localStorage.getItem('artora_gallery') || '[]');
+      saved.unshift({ id: Date.now(), type, date: new Date().toLocaleDateString(), img: dataUrl });
+      localStorage.setItem('artora_gallery', JSON.stringify(saved));
+      alert('Saved to My Gallery!');
+    }
+
+    function exportArtwork(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement('a');
+      link.download = 'ARTORA-' + Date.now() + '.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function openGallery() {
+      navTo('gallery-screen');
+      const container = document.getElementById('galleryContainer');
+      const saved = JSON.parse(localStorage.getItem('artora_gallery') || '[]');
+      if (saved.length === 0) {
+        container.innerHTML = '<p style="padding:20px;">No saved artworks yet. Start painting or designing!</p>';
+        return;
+      }
+      container.innerHTML = saved.map(item => `
+        <div class="gallery-card">
+          <img src="${item.img}" alt="Artwork">
+          <p style="margin-top:8px; font-weight:600;">${item.type} - ${item.date}</p>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
