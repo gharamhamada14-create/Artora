@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>  <meta name="apple-mobile-web-app-title" content="ARTORA">
+  <title>ARTORA</title>
   <meta name="application-name" content="ARTORA">
+  <meta name="apple-mobile-web-app-title" content="ARTORA">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <link rel="icon" type="image/png" href="بدون اسم190_20261221050133.png">
   <link rel="apple-touch-icon" href="بدون اسم190_20261221050133.png">
-</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <script src="https://cloudflare.com"></script>
 
@@ -17,583 +19,479 @@
       --burgundy-dark: #4A111F;
       --cream: #FBF8F3;
       --beige: #EFE7DA;
-      --antique-gold: #C5A059;
+      --gold: #C5A059;
       --ivory: #FFFFF0;
-      --panel-bg: rgba(253, 250, 245, 0.95);
-      --border-gold: rgba(197, 160, 89, 0.6);
+      --panel: rgba(253, 250, 245, 0.96);
+      --border: rgba(197, 160, 89, 0.6);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Cormorant Garamond', serif; background: var(--cream); color: var(--burgundy); min-height: 100vh; overflow-x: hidden; }
 
-    body {
-      font-family: 'Cormorant Garamond', serif;
-      background-color: var(--cream);
-      color: var(--burgundy);
-      min-height: 100vh;
-      overflow-x: hidden;
+    /* SPLASH SCREEN */
+    #splash {
+      position: fixed; inset: 0; background: radial-gradient(circle, #FFFFF0 0%, #EFE7DA 70%, #E2C8CD 100%);
+      z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: 0.6s ease;
     }
-
-    /* ================= SPLASH SCREEN ================= */
-    #splash-screen {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle, #FFFFF0 0%, #EFE7DA 70%, #E2C8CD 100%);
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.7s ease, visibility 0.7s ease;
-    }
-    #splash-screen.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .splash-logo-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      animation: floatLogo 1.8s ease-in-out infinite;
-    }
-    .splash-title {
-      font-family: 'Great Vibes', cursive;
-      font-size: 5.5rem;
-      color: var(--burgundy);
-      line-height: 1;
-    }
-    .loader-bar {
-      width: 180px;
-      height: 3px;
-      background: rgba(106, 27, 46, 0.15);
-      border-radius: 4px;
-      margin-top: 18px;
-      overflow: hidden;
-    }
-    .loader-fill {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, var(--burgundy), var(--antique-gold));
-      animation: loadProgress 2s ease-out forwards;
-    }
-    @keyframes loadProgress { to { width: 100%; } }
-    @keyframes floatLogo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-title { font-family: 'Great Vibes', cursive; font-size: 5.5rem; color: var(--burgundy); line-height: 1; }
+    .bar { width: 170px; height: 3px; background: rgba(106,27,46,0.15); border-radius: 4px; margin-top: 15px; overflow: hidden; }
+    .fill { width: 0%; height: 100%; background: var(--burgundy); animation: load 1.5s forwards; }
+    @keyframes load { to { width: 100%; } }
 
     .screen { display: none; min-height: 100vh; flex-direction: column; }
     .screen.active { display: flex; }
 
-    /* ================= 1. HOME SCREEN ================= */
+    /* HOME SCREEN */
     #home-screen {
-      background-color: #E8DDD0;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
+      position: relative; width: 100vw; height: 100vh; overflow: hidden;
+      background: url('IMG-20261221-WA0007.jpg') no-repeat center center/cover;
     }
+    .hotspot { position: absolute; cursor: pointer; border-radius: 20px; }
+    .hotspot:active { background: rgba(197, 160, 89, 0.25); }
+    .spot-design { top: 47%; left: 10%; width: 38%; height: 22%; }
+    .spot-paint  { top: 47%; left: 52%; width: 38%; height: 22%; }
+    .spot-gallery { top: 3%; right: 4%; width: 22%; height: 8%; }
 
-    .hero-image-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 1400px;
-      aspect-ratio: 16 / 9;
-      max-height: 100vh;
-    }
-
-    .hero-image-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hotspot {
-      position: absolute;
-      cursor: pointer;
-      border-radius: 20px;
-      transition: background 0.25s, box-shadow 0.25s;
-    }
-    .hotspot:hover, .hotspot:active {
-      background: rgba(197, 160, 89, 0.22);
-      box-shadow: 0 0 18px rgba(197, 160, 89, 0.5);
-    }
-
-    .spot-gallery { top: 3%; right: 9.5%; width: 14%; height: 7.5%; }
-    .spot-home { top: 3%; right: 2%; width: 6.5%; height: 7.5%; }
-    .spot-design { top: 49%; left: 31.5%; width: 17.5%; height: 26%; }
-    .spot-paint { top: 49%; left: 51%; width: 17.5%; height: 26%; }
-
-    /* ================= SHARED TOP BAR & BUTTONS ================= */
+    /* TOP BAR */
     .top-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 20px; background: rgba(253, 251, 247, 0.92);
-      backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-gold);
-      z-index: 50; gap: 8px;
+      display: flex; justify-content: space-between; align-items: center; padding: 8px 14px;
+      background: var(--panel); border-bottom: 1px solid var(--border); z-index: 50;
     }
-    .logo-wrap { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-    .logo-text { font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: var(--burgundy); line-height: 1; }
-    .brush-icon { width: 24px; height: 24px; fill: var(--burgundy); }
-    .nav-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .btn-gold {
-      padding: 6px 14px; border-radius: 20px; border: 1.5px solid var(--antique-gold);
-      background: var(--ivory); color: var(--burgundy); font-family: 'Cormorant Garamond', serif;
-      font-weight: 700; font-size: 0.92rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    .logo-txt { font-family: 'Great Vibes', cursive; font-size: 2rem; color: var(--burgundy); cursor: pointer; }
+    .btn {
+      padding: 5px 12px; border-radius: 18px; border: 1.5px solid var(--gold); background: var(--ivory);
+      color: var(--burgundy); font-family: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer;
     }
-    .btn-gold:hover, .btn-gold.active { background: var(--burgundy); color: var(--ivory); border-color: var(--burgundy); }
+    .btn.active, .btn:active { background: var(--burgundy); color: var(--ivory); border-color: var(--burgundy); }
 
-    /* ================= 2. PAINT 3-STEP WIZARD ================= */
-    .wizard-container {
-      max-width: 540px; width: 94%; margin: 20px auto; padding: 20px;
-      background: var(--panel-bg); border: 2px solid var(--antique-gold);
-      border-radius: 18px; box-shadow: 0 12px 30px rgba(106,27,46,0.08);
+    /* 2-STEP WIZARD */
+    .wiz-box {
+      max-width: 480px; width: 92%; margin: 16px auto; padding: 18px; background: var(--panel);
+      border: 2px solid var(--gold); border-radius: 18px;
     }
-    .step-indicator {
-      display: flex; justify-content: space-between; margin-bottom: 18px;
-      border-bottom: 1px solid var(--border-gold); padding-bottom: 10px;
+    .wiz-step { display: none; flex-direction: column; gap: 8px; }
+    .wiz-step.active { display: flex; }
+    .opt-row {
+      display: flex; justify-content: space-between; align-items: center; padding: 12px 14px;
+      background: var(--ivory); border: 1.5px solid var(--border); border-radius: 12px;
+      cursor: pointer; font-weight: 700; font-size: 1.05rem;
     }
-    .step-badge {
-      font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 700;
-      padding: 4px 10px; border-radius: 12px; opacity: 0.5;
-    }
-    .step-badge.active { opacity: 1; background: var(--burgundy); color: var(--ivory); }
+    .opt-row:active, .opt-row.selected { background: var(--burgundy); color: var(--ivory); }
 
-    .wizard-step { display: none; flex-direction: column; gap: 10px; }
-    .wizard-step.active { display: flex; }
-    .wizard-title { font-family: 'Cinzel', serif; font-size: 1.2rem; text-align: center; margin-bottom: 6px; }
+    /* PAINT STUDIO */
+    #paint-screen { height: 100vh; overflow: hidden; }
+    .p-tools-top {
+      display: flex; justify-content: space-around; padding: 6px; background: #FBF6EE;
+      border-bottom: 1px solid var(--border);
+    }
+    .c-btn {
+      width: 35px; height: 35px; border-radius: 50%; background: var(--burgundy); color: #fff;
+      border: none; font-size: 1rem; cursor: pointer;
+    }
+    .p-stage {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: #EFE7DA; padding: 8px; overflow: hidden;
+    }
+    .stack { position: relative; border: 2px solid var(--burgundy); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+    .p-cvs { position: absolute; top: 0; left: 0; touch-action: none; }
 
-    .vertical-options { display: flex; flex-direction: column; gap: 9px; }
-    .option-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 16px; background: var(--ivory); border: 1.5px solid var(--border-gold);
-      border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.05rem;
-    }
-    .option-row:hover, .option-row.selected { background: var(--burgundy); color: var(--ivory); border-color: var(--burgundy); }
-    .option-sub { font-size: 0.85rem; opacity: 0.85; font-weight: 500; }
+    .paper-canson-smooth { background: #FCF9F2; }
+    .paper-canson-rough { background: #FAF5EB; background-image: radial-gradient(rgba(106,27,46,0.08) 1px, transparent 0); background-size: 5px 5px; }
+    .paper-watercolor { background: #FDFBF7; background-image: radial-gradient(rgba(197,160,89,0.16) 1.5px, transparent 0); background-size: 8px 8px; }
+    .paper-bristol { background: #FFFFFF; }
+    .paper-black { background: #1B1819; }
+    .paper-kraft { background: #D2B48C; }
+    .paper-cream { background: #F5EBD6; }
+    .paper-gray { background: #D4D4D4; }
 
-    /* ================= 3. PAINT STUDIO ================= */
-    .ibis-layout {
-      flex: 1; display: grid; grid-template-columns: 64px 1fr 250px; gap: 8px; padding: 8px; overflow: hidden;
-    }
-    .icon-dock {
-      background: var(--panel-bg); border: 1px solid var(--border-gold); border-radius: 14px;
-      display: flex; flex-direction: column; align-items: center; padding: 8px 4px; gap: 8px; overflow-y: auto;
-    }
-    .dock-btn {
-      width: 48px; height: 48px; border-radius: 12px; border: 1px solid transparent;
-      background: transparent; color: var(--burgundy); display: flex; flex-direction: column;
-      align-items: center; justify-content: center; font-size: 1.15rem; cursor: pointer;
-    }
-    .dock-btn span { font-size: 0.65rem; font-weight: 700; margin-top: 2px; }
-    .dock-btn.active, .dock-btn:hover { background: var(--burgundy); color: var(--ivory); }
+    .sliders { padding: 6px 14px; background: #FDFBF7; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 5px; }
+    .s-row { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.85rem; }
+    .s-row input { flex: 1; accent-color: var(--burgundy); }
 
-    .canvas-viewport {
-      background: #E5D9CC; border: 1px solid var(--border-gold); border-radius: 14px;
-      display: flex; align-items: center; justify-content: center; overflow: auto; position: relative; padding: 12px;
+    .bottom-bar {
+      display: flex; justify-content: space-around; align-items: center;
+      background: var(--burgundy); color: #fff; padding: 8px 4px; z-index: 60;
     }
+    .b-btn { background: none; border: none; color: #fff; font-size: 1.25rem; cursor: pointer; padding: 4px 8px; }
+    .col-box { width: 32px; height: 32px; border-radius: 6px; border: 2px solid #fff; cursor: pointer; }
 
-    .paper-canson-smooth { background-color: #FCF9F2; }
-    .paper-canson-rough { background-color: #FAF5EB; background-image: radial-gradient(rgba(106,27,46,0.07) 1px, transparent 0); background-size: 5px 5px; }
-    .paper-watercolor { background-color: #FDFBF7; background-image: radial-gradient(rgba(197,160,89,0.14) 1.5px, transparent 0); background-size: 9px 9px; }
-    .paper-bristol { background-color: #FFFFFF; }
-    .paper-black { background-color: #1D1A1B; }
-    .paper-kraft { background-color: #D2B48C; }
-    .paper-cream { background-color: #F5EBD6; }
-    .paper-gray { background-color: #D4D4D4; }
+    /* POPUPS */
+    .popup {
+      position: fixed; bottom: 56px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 380px;
+      background: rgba(74, 17, 31, 0.97); color: #fff; border: 1.5px solid var(--gold);
+      border-radius: 16px; padding: 14px; z-index: 100; display: none; max-height: 62vh; overflow-y: auto;
+    }
+    .popup.open { display: block; }
+    .pop-head { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(197,160,89,0.4); padding-bottom: 6px; margin-bottom: 10px; font-weight: 700; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .t-cell {
+      display: flex; flex-direction: column; align-items: center; padding: 9px 4px;
+      background: rgba(255,255,255,0.08); border-radius: 10px; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 0.82rem;
+    }
+    .t-cell.active { background: var(--gold); color: var(--burgundy-dark); font-weight: 700; }
+    .shades { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    .dot { width: 100%; aspect-ratio: 1; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
 
-    .stack-box { position: relative; box-shadow: 0 8px 25px rgba(0,0,0,0.18); border: 1px solid var(--antique-gold); }
-    .draw-canvas { position: absolute; top: 0; left: 0; touch-action: none; cursor: crosshair; }
-
-    .right-drawer {
-      background: var(--panel-bg); border: 1px solid var(--border-gold); border-radius: 14px;
-      padding: 10px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto;
+    /* DESIGN STUDIO (CANVA) */
+    #design-screen { height: 100vh; overflow: hidden; }
+    .d-search { display: flex; gap: 6px; padding: 8px 10px; background: #FBF6EE; border-bottom: 1px solid var(--border); }
+    .d-search input { flex: 1; padding: 7px 12px; border-radius: 20px; border: 1.5px solid var(--gold); font-family: inherit; }
+    .d-ribbon { display: flex; gap: 6px; padding: 6px 8px; background: #fff; border-bottom: 1px solid var(--border); overflow-x: auto; }
+    .d-stage { flex: 1; display: flex; align-items: center; justify-content: center; background: #EFE7DA; padding: 8px; overflow: auto; }
+    .d-bottom { background: #FDFBF7; border-top: 1px solid var(--border); padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .res-strip { display: flex; gap: 8px; overflow-x: auto; min-height: 52px; align-items: center; }
+    .res-item {
+      min-width: 48px; height: 48px; background: #fff; border: 1px solid var(--gold);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
-    .sec-head {
-      font-family: 'Cinzel', serif; font-size: 0.88rem; font-weight: 700;
-      border-bottom: 1px solid var(--border-gold); padding-bottom: 4px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-
-    .shades-24 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
-    .shade-btn {
-      width: 100%; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid #fff;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.25); cursor: pointer;
-    }
-    .shade-btn.active { transform: scale(1.2); border-color: var(--burgundy); }
-
-    .brush-types-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-    .b-type {
-      padding: 6px 4px; border: 1px solid var(--border-gold); border-radius: 8px;
-      background: var(--ivory); font-size: 0.78rem; font-weight: 700; text-align: center; cursor: pointer;
-    }
-    .b-type.active { background: var(--burgundy); color: var(--ivory); }
-
-    /* ================= 4. CANVA DESIGN STUDIO ================= */
-    .canva-layout {
-      flex: 1; display: grid; grid-template-columns: 230px 1fr 220px; gap: 8px; padding: 8px; overflow: hidden;
-    }
-    .search-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-height: 240px; overflow-y: auto; }
-    .thumb-card {
-      background: var(--ivory); border: 1px solid var(--border-gold); border-radius: 8px;
-      padding: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
-    .thumb-card img { width: 36px; height: 36px; }
-
-    input[type="text"], select {
-      width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--antique-gold);
-      background: var(--ivory); color: var(--burgundy); font-family: inherit; font-weight: 600;
-    }
-    input[type="range"] { width: 100%; accent-color: var(--burgundy); }
-
-    @media (max-width: 850px) {
-      .ibis-layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; }
-      .icon-dock { flex-direction: row; justify-content: space-around; overflow-x: auto; }
-      .right-drawer { max-height: 210px; }
-      .canva-layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; }
-    }
+    .res-item img { width: 32px; height: 32px; }
   </style>
 </head>
 <body>
 
-  <!-- ================= SPLASH SCREEN ================= -->
-  <div id="splash-screen">
-    <div class="splash-logo-row">
+  <!-- SPLASH -->
+  <div id="splash">
+    <div style="display:flex; align-items:center; gap:8px;">
       <span class="splash-title">Artora</span>
-      <svg class="brush-icon" style="width:48px; height:48px;" viewBox="0 0 24 24"><path d="M20.71 4.63a1 1 0 0 0-1.42 0l-1.58 1.58c-2.5-.42-5.46.38-7.88 2.8-2.61 2.61-3.36 6.13-2.58 8.84L3.29 21.8a1 1 0 0 0 1.42 1.42l3.95-3.95c2.71.78 6.23.03 8.84-2.58 2.42-2.42 3.22-5.38 2.8-7.88l1.58-1.58a1 1 0 0 0 0-1.42z"/></svg>
+      <span style="font-size:2.6rem;">✒️</span>
     </div>
-    <p style="font-style:italic; font-size:1.2rem; margin-top:6px;">A World of Creativity</p>
-    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <p style="font-style:italic; font-size:1.2rem;">A World of Creativity</p>
+    <div class="bar"><div class="fill"></div></div>
   </div>
 
-  <!-- ================= 1. HOME SCREEN ================= -->
+  <!-- 1. HOME -->
   <section id="home-screen" class="screen active">
-    <div class="hero-image-wrapper">
-      <img src="file_0000000005cc8210b012d93db80afa24.png" alt="ARTORA Home">
-      <div class="hotspot spot-gallery" onclick="openGallery()" title="My Gallery"></div>
-      <div class="hotspot spot-home" onclick="goScreen('home-screen')" title="Home"></div>
-      <div class="hotspot spot-design" onclick="openDesignStudio()" title="Start Designing"></div>
-      <div class="hotspot spot-paint" onclick="openPaintWizard()" title="Start Painting"></div>
-    </div>
+    <div class="hotspot spot-gallery" onclick="openGallery()"></div>
+    <div class="hotspot spot-design" onclick="openDesign()"></div>
+    <div class="hotspot spot-paint" onclick="openWizard()"></div>
   </section>
 
-  <!-- ================= 2. PAINT 3-STEP WIZARD ================= -->
-  <section id="paint-wizard-screen" class="screen">
+  <!-- 2. PAINT 2-STEP WIZARD -->
+  <section id="wizard-screen" class="screen">
     <header class="top-bar">
-      <div class="logo-wrap" onclick="goScreen('home-screen')">
-        <span class="logo-text">Artora</span>
-        <span style="font-size:0.85rem;">| Setup Studio</span>
-      </div>
-      <button class="btn-gold" onclick="goScreen('home-screen')">Home</button>
+      <span class="logo-txt" onclick="go('home-screen')">Artora</span>
+      <button class="btn" onclick="go('home-screen')">Home</button>
     </header>
-
-    <div class="wizard-container">
-      <div class="step-indicator">
-        <span class="step-badge active" id="badge-1">1. Sketch Paper</span>
-        <span class="step-badge" id="badge-2">2. Color Type</span>
-        <span class="step-badge" id="badge-3">3. Extra Tools</span>
+    <div class="wiz-box">
+      <div class="wiz-step active" id="w-1">
+        <h3 style="text-align:center; font-family:'Cinzel',serif; margin-bottom:8px;">1. Choose Sketch Paper</h3>
+        <div class="opt-row" onclick="setPaper('paper-canson-smooth','Canson Smooth')"><span>Canson Smooth</span><span>كانسون ناعم</span></div>
+        <div class="opt-row" onclick="setPaper('paper-canson-rough','Canson Rough')"><span>Canson Rough</span><span>كانسون خشن</span></div>
+        <div class="opt-row" onclick="setPaper('paper-watercolor','Watercolor Paper')"><span>Watercolor Paper</span><span>ورق مائي</span></div>
+        <div class="opt-row" onclick="setPaper('paper-bristol','Bristol Paper')"><span>Bristol Paper</span><span>بريستول</span></div>
+        <div class="opt-row" onclick="setPaper('paper-black','Black Paper')"><span>Black Sketchbook</span><span>ورق أسود</span></div>
+        <div class="opt-row" onclick="setPaper('paper-kraft','Kraft Paper')"><span>Kraft Paper</span><span>ورق كرافت</span></div>
+        <div class="opt-row" onclick="setPaper('paper-cream','Cream Paper')"><span>Cream Paper</span><span>ورق كريمي</span></div>
+        <div class="opt-row" onclick="setPaper('paper-gray','Gray Paper')"><span>Gray Paper</span><span>ورق رمادي</span></div>
       </div>
 
-      <div class="wizard-step active" id="wiz-step-1">
-        <h3 class="wizard-title">1. Choose Your Sketch Paper</h3>
-        <div class="vertical-options">
-          <div class="option-row" onclick="pickPaper('paper-canson-smooth', 'Canson Smooth')"><span>Canson Smooth</span><span class="option-sub">كانسون ناعم</span></div>
-          <div class="option-row" onclick="pickPaper('paper-canson-rough', 'Canson Rough')"><span>Canson Rough</span><span class="option-sub">كانسون خشن</span></div>
-          <div class="option-row" onclick="pickPaper('paper-watercolor', 'Watercolor Paper')"><span>Watercolor Paper</span><span class="option-sub">ورق ألوان مائية</span></div>
-          <div class="option-row" onclick="pickPaper('paper-bristol', 'Bristol Paper')"><span>Bristol Smooth</span><span class="option-sub">ورق بريستول</span></div>
-          <div class="option-row" onclick="pickPaper('paper-black', 'Black Sketchbook')"><span>Black Paper</span><span class="option-sub">ورق أسود</span></div>
-          <div class="option-row" onclick="pickPaper('paper-kraft', 'Kraft Paper')"><span>Kraft Paper</span><span class="option-sub">ورق كرافت بني</span></div>
-          <div class="option-row" onclick="pickPaper('paper-cream', 'Cream Paper')"><span>Cream Paper</span><span class="option-sub">ورق كريمي</span></div>
-          <div class="option-row" onclick="pickPaper('paper-gray', 'Gray Toned Paper')"><span>Gray Paper</span><span class="option-sub">ورق رمادي</span></div>
-        </div>
-      </div>
-
-      <div class="wizard-step" id="wiz-step-2">
-        <h3 class="wizard-title">2. Choose Color Medium</h3>
-        <div class="vertical-options">
-          <div class="option-row" onclick="pickMedium('gouache', 'Gouache')"><span>Gouache</span><span class="option-sub">ألوان جواش معتمة</span></div>
-          <div class="option-row" onclick="pickMedium('watercolor', 'Watercolor')"><span>Watercolor</span><span class="option-sub">ألوان مائية شفافة</span></div>
-          <div class="option-row" onclick="pickMedium('acrylic', 'Acrylic')"><span>Acrylic Paint</span><span class="option-sub">ألوان أكريليك</span></div>
-          <div class="option-row" onclick="pickMedium('oil', 'Oil Paint')"><span>Oil Paint</span><span class="option-sub">ألوان زيتية</span></div>
-          <div class="option-row" onclick="pickMedium('pastel', 'Pastel')"><span>Soft Pastel</span><span class="option-sub">باستيل طباشيري</span></div>
-          <div class="option-row" onclick="pickMedium('pencil', 'Colored Pencil')"><span>Colored Pencil</span><span class="option-sub">ألوان خشبية</span></div>
-          <div class="option-row" onclick="pickMedium('wax', 'Wax Crayon')"><span>Wax Crayon</span><span class="option-sub">ألوان شمع</span></div>
-          <div class="option-row" onclick="pickMedium('charcoal', 'Charcoal')"><span>Charcoal</span><span class="option-sub">فحم رسم</span></div>
-          <div class="option-row" onclick="pickMedium('marker', 'Marker')"><span>Art Marker</span><span class="option-sub">أقلام ماركر</span></div>
-        </div>
-        <button class="btn-gold" onclick="showWizStep(1)" style="margin-top:8px; justify-content:center;">&lsaquo; Back to Paper</button>
-      </div>
-
-      <div class="wizard-step" id="wiz-step-3">
-        <h3 class="wizard-title">3. Add Extra Tools & Orientation</h3>
-        <div class="vertical-options">
-          <div class="option-row selected" onclick="this.classList.toggle('selected')"><span>🖊️ White & Metallic Gel Pen</span><span class="option-sub">قلم جيل للإضاءة والتفاصيل</span></div>
-          <div class="option-row selected" onclick="this.classList.toggle('selected')"><span>💧 Blending Stump (الدلاجة)</span><span class="option-sub">دلاجة لدمج وتسييح الألوان</span></div>
-          <div class="option-row selected" onclick="this.classList.toggle('selected')"><span>✒️ Waterproof Fineliner</span><span class="option-sub">قلم تحبير أسود</span></div>
-          <div class="option-row selected" onclick="this.classList.toggle('selected')"><span>📐 Symmetry Ruler</span><span class="option-sub">مسطرة تماثل</span></div>
-        </div>
-
-        <div style="display:flex; gap:10px; margin-top:10px;">
-          <button class="btn-gold active" id="orient-port" onclick="setOrient('portrait')" style="flex:1; justify-content:center;">Portrait (رأسي)</button>
-          <button class="btn-gold" id="orient-land" onclick="setOrient('landscape')" style="flex:1; justify-content:center;">Landscape (أفقي)</button>
-        </div>
-
-        <div style="display:flex; gap:10px; margin-top:14px;">
-          <button class="btn-gold" onclick="showWizStep(2)">&lsaquo; Back</button>
-          <button class="btn-gold active" onclick="enterPaintStudio()" style="flex:1; justify-content:center; font-size:1.1rem;">Start Drawing Now &rsaquo;</button>
-        </div>
+      <div class="wiz-step" id="w-2">
+        <h3 style="text-align:center; font-family:'Cinzel',serif; margin-bottom:8px;">2. Choose Color Medium</h3>
+        <div class="opt-row" onclick="startPaint('gouache','Gouache')"><span>Gouache</span><span>جواش (تغطية كثيفة معتمة)</span></div>
+        <div class="opt-row" onclick="startPaint('watercolor','Watercolor')"><span>Watercolor</span><span>ألوان مائية (شفافة ومتداخلة)</span></div>
+        <div class="opt-row" onclick="startPaint('wax','Wax Crayon')"><span>Wax Crayon</span><span>ألوان شمع (ملمس شمعي حبيبي)</span></div>
+        <div class="opt-row" onclick="startPaint('marker','Marker')"><span>Art Marker</span><span>ماركر (سنون متراكبة)</span></div>
+        <div class="opt-row" onclick="startPaint('oil','Oil Paint')"><span>Oil Paint</span><span>ألوان زيتية</span></div>
+        <div class="opt-row" onclick="startPaint('acrylic','Acrylic')"><span>Acrylic Paint</span><span>أكريليك</span></div>
+        <div class="opt-row" onclick="startPaint('pastel','Pastel')"><span>Soft Pastel</span><span>باستيل طباشيري</span></div>
+        <div class="opt-row" onclick="startPaint('pencil','Colored Pencil')"><span>Colored Pencil</span><span>ألوان خشب</span></div>
+        <div class="opt-row" onclick="startPaint('charcoal','Charcoal')"><span>Charcoal</span><span>فحم</span></div>
+        <button class="btn" onclick="showStep(1)" style="margin-top:8px; text-align:center;">&lsaquo; Back</button>
       </div>
     </div>
   </section>
 
-  <!-- ================= 3. PAINT STUDIO ================= -->
+  <!-- 3. PAINT STUDIO -->
   <section id="paint-screen" class="screen">
     <header class="top-bar">
-      <div class="logo-wrap" onclick="goScreen('home-screen')">
-        <span class="logo-text">Artora</span>
-        <span id="studioSummary" style="font-size:0.8rem; font-weight:700;"></span>
+      <div>
+        <span class="logo-txt" onclick="go('home-screen')">Artora</span>
+        <span id="medLabel" style="font-size:0.8rem; font-weight:700;"></span>
       </div>
-      <div class="nav-group">
-        <button class="btn-gold" onclick="undoStroke()">↩️ Undo</button>
-        <button class="btn-gold" onclick="redoStroke()">↪️ Redo</button>
-        <button class="btn-gold" onclick="saveCurrentArtwork('paint')">💾 Save</button>
-        <button class="btn-gold active" onclick="exportPaintImg()">⬇️ Export</button>
+      <div style="display:flex; gap:6px;">
+        <button class="btn" onclick="saveWork('paint')">💾 Save</button>
+        <button class="btn active" onclick="exportPaint()">⬇️ Export</button>
       </div>
     </header>
 
-    <div class="ibis-layout">
-      <aside class="icon-dock">
-        <button class="dock-btn active" id="tool-brush" onclick="selectPaintTool('brush')">🖌️<span>Brush</span></button>
-        <button class="dock-btn" id="tool-blender" onclick="selectPaintTool('blender')">💧<span>دلاجة</span></button>
-        <button class="dock-btn" id="tool-gel" onclick="selectPaintTool('gel')">🖊️<span>Gel Pen</span></button>
-        <button class="dock-btn" id="tool-eraser" onclick="selectPaintTool('eraser')">🧽<span>Eraser</span></button>
-        <button class="dock-btn" id="tool-picker" onclick="selectPaintTool('picker')">💉<span>Picker</span></button>
-        <button class="dock-btn" onclick="clearCurrentLayer()">🗑️<span>Clear</span></button>
-      </aside>
+    <div class="p-tools-top">
+      <button class="c-btn" onclick="undo()">↩️</button>
+      <button class="c-btn" onclick="redo()">↪️</button>
+      <button class="c-btn" onclick="clearLayer()">🗑️</button>
+      <button class="c-btn" onclick="go('home-screen')">🏠</button>
+    </div>
 
-      <main class="canvas-viewport">
-        <div id="paperContainer" class="stack-box paper-canson-smooth" style="width:360px; height:480px;"></div>
-      </main>
+    <div class="p-stage">
+      <div id="paperBox" class="stack paper-canson-smooth" style="width:330px; height:430px;"></div>
+    </div>
 
-      <aside class="right-drawer">
-        <div class="sec-head">
-          <span id="paletteHeader">All Shades</span>
-          <input type="color" id="freeColorPicker" value="#6A1B2E" onchange="setActiveColor(this.value)" style="width:28px; height:24px; border:none; cursor:pointer;">
-        </div>
-        <div class="shades-24" id="shadesContainer"></div>
+    <div class="sliders">
+      <div class="s-row"><span id="tVal">14</span><input type="range" id="thick" min="1" max="70" value="14" oninput="document.getElementById('tVal').innerText=this.value"><span>Size</span></div>
+      <div class="s-row"><span id="aVal">100</span><input type="range" id="alpha" min="5" max="100" value="100" oninput="document.getElementById('aVal').innerText=this.value"><span>Opacity</span></div>
+    </div>
 
-        <div class="sec-head">Brush Types (أنواع الفرش)</div>
-        <div class="brush-types-row">
-          <div class="b-type active" onclick="setBrushStyle('round', this)">Round دائرية</div>
-          <div class="b-type" onclick="setBrushStyle('flat', this)">Flat مسطحة</div>
-          <div class="b-type" onclick="setBrushStyle('pointed', this)">Pointed مدببة</div>
-          <div class="b-type" onclick="setBrushStyle('airbrush', this)">Soft ناعمة</div>
-          <div class="b-type" onclick="setBrushStyle('rough', this)">Rough خشنة</div>
-          <div class="b-type" onclick="setBrushStyle('calligraphy', this)">Angle مائلة</div>
-        </div>
+    <!-- POPUP TOOLS -->
+    <div id="pop-tools" class="popup">
+      <div class="pop-head"><span>أدوات الرسم</span><span onclick="closePops()">✖</span></div>
+      <div class="two-col">
+        <div class="t-cell active" onclick="setTool('brush')">🖌️<br>فرشاة</div>
+        <div class="t-cell" onclick="setTool('eraser')">🧽<br>ممحاة</div>
+        <div class="t-cell" onclick="setTool('smudge')">👆<br>تلطيخ (دلاجة)</div>
+        <div class="t-cell" onclick="setTool('blur')">💧<br>تمويه</div>
+        <div class="t-cell" onclick="setTool('gel')">✨<br>قلم جيل</div>
+        <div class="t-cell" onclick="setTool('bucket')">🪣<br>دلو التعبئة</div>
+        <div class="t-cell" onclick="setTool('text')">T<br>نص</div>
+        <div class="t-cell" onclick="setTool('picker')">💉<br>قطارة</div>
+      </div>
+    </div>
 
-        <label style="font-size:0.85rem; font-weight:700;">Thickness (السماكة): <span id="lblThick">15</span>px</label>
-        <input type="range" id="rngThick" min="1" max="80" value="15" oninput="document.getElementById('lblThick').innerText=this.value">
+    <!-- POPUP BRUSHES -->
+    <div id="pop-brushes" class="popup">
+      <div class="pop-head"><span id="bTitle">الفرش</span><span onclick="closePops()">✖</span></div>
+      <div id="brushesList" style="display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
 
-        <label style="font-size:0.85rem; font-weight:700;">Opacity (الشفافية): <span id="lblAlpha">100</span>%</label>
-        <input type="range" id="rngAlpha" min="5" max="100" value="100" oninput="document.getElementById('lblAlpha').innerText=this.value">
+    <!-- POPUP COLORS -->
+    <div id="pop-colors" class="popup">
+      <div class="pop-head">
+        <span>درجات الألوان</span>
+        <input type="color" id="cPick" value="#6A1B2E" onchange="setColor(this.value)" style="width:28px; height:22px; border:none;">
+        <span onclick="closePops()">✖</span>
+      </div>
+      <div class="shades" id="shadesGrid"></div>
+    </div>
 
-        <div class="sec-head">
-          <span>Layers (الطبقات)</span>
-          <button class="btn-gold" style="padding:2px 8px; font-size:0.75rem;" onclick="createNewLayer()">+ Layer</button>
-        </div>
-        <div id="layersBox" style="display:flex; flex-direction:column; gap:4px;"></div>
-      </aside>
+    <!-- POPUP LAYERS -->
+    <div id="pop-layers" class="popup">
+      <div class="pop-head">
+        <span>الطبقات</span>
+        <button class="btn" style="padding:2px 8px;" onclick="addLayer()">+ طبقة</button>
+        <span onclick="closePops()">✖</span>
+      </div>
+      <div id="layersList" style="display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+
+    <div class="bottom-bar">
+      <button class="b-btn" onclick="toggleEraser()">🔄</button>
+      <button class="b-btn" onclick="openPop('pop-tools')">🖌️</button>
+      <button class="b-btn" onclick="openPop('pop-brushes')">✒️</button>
+      <div class="col-box" id="cBox" style="background:#6A1B2E;" onclick="openPop('pop-colors')"></div>
+      <button class="b-btn" onclick="openPop('pop-layers')">📚</button>
+      <button class="b-btn" onclick="go('home-screen')">⬅️</button>
     </div>
   </section>
 
-  <!-- ================= 4. CANVA DESIGN STUDIO ================= -->
+  <!-- 4. DESIGN STUDIO (CANVA) -->
   <section id="design-screen" class="screen">
     <header class="top-bar">
-      <div class="logo-wrap" onclick="goScreen('home-screen')">
-        <span class="logo-text">Artora</span>
-        <span style="font-size:0.85rem;">| Design Studio</span>
-      </div>
-      <div class="nav-group">
-        <button class="btn-gold" onclick="saveCurrentArtwork('design')">💾 Save</button>
-        <button class="btn-gold active" onclick="exportCanvaDesign()">⬇️ Export PNG</button>
-        <button class="btn-gold" onclick="goScreen('home-screen')">Home</button>
+      <span class="logo-txt" onclick="go('home-screen')">Artora</span>
+      <div style="display:flex; gap:6px;">
+        <button class="btn" onclick="saveWork('design')">💾 Save</button>
+        <button class="btn active" onclick="exportDesign()">⬇️ Export</button>
       </div>
     </header>
 
-    <div class="canva-layout">
-      <aside class="right-drawer">
-        <div class="sec-head">Search Everything (بحث شامل)</div>
-        <input type="text" id="canvaSearchInput" placeholder="Ramadan, وردة, خطوط..." onkeyup="if(event.key==='Enter') runUniversalSearch(this.value)">
-        <div style="display:flex; gap:4px; flex-wrap:wrap;">
-          <button class="btn-gold" style="padding:3px 8px; font-size:0.78rem;" onclick="runUniversalSearch('ramadan')">Ramadan</button>
-          <button class="btn-gold" style="padding:3px 8px; font-size:0.78rem;" onclick="runUniversalSearch('flower')">وردة / Flower</button>
-          <button class="btn-gold" style="padding:3px 8px; font-size:0.78rem;" onclick="runUniversalSearch('line')">خطوط / Lines</button>
-          <button class="btn-gold" style="padding:3px 8px; font-size:0.78rem;" onclick="runUniversalSearch('frame')">إطارات</button>
-        </div>
-        <div class="search-grid" id="canvaSearchResults"></div>
+    <div class="d-search">
+      <input type="text" id="qInput" placeholder="ابحث عن أي حاجة (رمضان، وردة، خطوط، إطار، نجمة)..." onkeyup="if(event.key==='Enter') searchAll(this.value)">
+      <button class="btn active" onclick="searchAll(document.getElementById('qInput').value)">🔍 بحث</button>
+    </div>
 
-        <div class="sec-head">Text & Shapes</div>
-        <button class="btn-gold" onclick="insertText('Artora Studio')" style="justify-content:center;">+ English Text</button>
-        <button class="btn-gold" onclick="insertText('أرتورا للتصميم')" style="justify-content:center;">+ نص عربي</button>
-        <div style="display:flex; gap:6px;">
-          <button class="btn-gold" onclick="insertShape('circle')" style="flex:1; justify-content:center;">Circle</button>
-          <button class="btn-gold" onclick="insertShape('rect')" style="flex:1; justify-content:center;">Square</button>
-        </div>
-        <label class="btn-gold" style="justify-content:center; cursor:pointer;">
-          🖼️ Upload Photo
-          <input type="file" accept="image/*" style="display:none;" onchange="insertUploadedImg(event)">
-        </label>
-      </aside>
+    <div class="d-ribbon">
+      <button class="btn" onclick="go('home-screen')">🏠 Home</button>
+      <button class="btn" onclick="addText('Artora')">🔤 نص EN</button>
+      <button class="btn" onclick="addText('أرتورا')">✍️ نص عربي</button>
+      <button class="btn" onclick="addShape('circle')">⚪ دائرة</button>
+      <button class="btn" onclick="addShape('rect')">⬜ مربع</button>
+      <button class="btn" onclick="addShape('star')">⭐ نجمة</button>
+      <label class="btn" style="cursor:pointer;">🖼️ صورة<input type="file" accept="image/*" style="display:none;" onchange="addPhoto(event)"></label>
+      <button class="btn" onclick="dupObj()">📑 تكرار</button>
+      <button class="btn" onclick="delObj()">🗑️ حذف</button>
+      <button class="btn" onclick="frontObj()">⬆️ للأمام</button>
+    </div>
 
-      <main class="canvas-viewport">
-        <canvas id="canvaBoard" width="480" height="480"></canvas>
-      </main>
+    <div class="d-stage">
+      <canvas id="dCanvas" width="340" height="390"></canvas>
+    </div>
 
-      <aside class="right-drawer">
-        <div class="sec-head">Customize Selected</div>
-        <label style="font-size:0.85rem;">Element Color:</label>
-        <input type="color" value="#6A1B2E" onchange="colorActiveObj(this.value)" style="height:32px; width:100%;">
-        <label style="font-size:0.85rem;">Background Color:</label>
-        <input type="color" value="#FFFFFF" onchange="bgCanvaBoard(this.value)" style="height:32px; width:100%;">
-        <label style="font-size:0.85rem;">Font Style:</label>
-        <select onchange="fontActiveObj(this.value)">
-          <option value="Aref Ruqaa">خط الرقعة - Ruqaa</option>
-          <option value="Amiri">خط أميري - Amiri</option>
-          <option value="Cairo">خط القاهرة - Cairo</option>
+    <div class="d-bottom">
+      <div class="res-strip" id="resStrip"></div>
+      <div style="display:flex; gap:6px; overflow-x:auto; align-items:center;">
+        <button class="btn" onclick="searchAll('ramadan')">رمضان</button>
+        <button class="btn" onclick="searchAll('flower')">وردة</button>
+        <button class="btn" onclick="searchAll('line')">خطوط</button>
+        <button class="btn" onclick="searchAll('frame')">إطارات</button>
+        <button class="btn" onclick="searchAll('islamic')">زخارف</button>
+        <select onchange="setFont(this.value)" style="padding:4px; border-radius:10px; border:1px solid var(--gold);">
+          <option value="Aref Ruqaa">خط الرقعة</option>
+          <option value="Amiri">خط أميري</option>
+          <option value="Cairo">خط القاهرة</option>
           <option value="Great Vibes">Calligraphy</option>
-          <option value="Cinzel">Cinzel Classic</option>
+          <option value="Cinzel">Cinzel</option>
         </select>
-        <button class="btn-gold" onclick="duplicateObj()" style="justify-content:center;">📑 Duplicate</button>
-        <button class="btn-gold" onclick="deleteObj()" style="justify-content:center;">🗑️ Delete</button>
-      </aside>
+        <input type="color" value="#6A1B2E" onchange="setObjCol(this.value)" style="min-width:32px; height:30px; border:none;">
+      </div>
     </div>
   </section>
 
-  <!-- ================= 5. MY GALLERY ================= -->
+  <!-- 5. GALLERY -->
   <section id="gallery-screen" class="screen">
     <header class="top-bar">
-      <div class="logo-wrap" onclick="goScreen('home-screen')"><span class="logo-text">Artora</span></div>
-      <button class="btn-gold active" onclick="goScreen('home-screen')">Home</button>
+      <span class="logo-txt" onclick="go('home-screen')">Artora</span>
+      <button class="btn active" onclick="go('home-screen')">Home</button>
     </header>
-    <div id="galleryGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:14px; padding:20px;"></div>
+    <div id="galGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(155px, 1fr)); gap:12px; padding:16px;"></div>
   </section>
 
   <script>
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        document.getElementById('splash-screen').classList.add('hide');
-      }, 2000);
-    });
+    window.addEventListener('load', () => setTimeout(() => document.getElementById('splash').classList.add('hide'), 1600));
 
-    function goScreen(id) {
+    function go(id) {
+      closePops();
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
     }
-
-    let chosenPaperClass = 'paper-canson-smooth';
-    let chosenPaperName = 'Canson Smooth';
-    let chosenMediumKey = 'gouache';
-    let chosenMediumName = 'Gouache';
-    let chosenOrient = 'portrait';
-
-    function openPaintWizard() { goScreen('paint-wizard-screen'); showWizStep(1); }
-    function showWizStep(num) {
-      document.querySelectorAll('.wizard-step').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.step-badge').forEach(b => b.classList.remove('active'));
-      document.getElementById('wiz-step-' + num).classList.add('active');
-      document.getElementById('badge-' + num).classList.add('active');
+    function openPop(id) {
+      const el = document.getElementById(id);
+      const vis = el.classList.contains('open');
+      closePops();
+      if (!vis) el.classList.add('open');
     }
-    function pickPaper(cls, name) { chosenPaperClass = cls; chosenPaperName = name; showWizStep(2); }
-    function pickMedium(key, name) { chosenMediumKey = key; chosenMediumName = name; showWizStep(3); }
-    function setOrient(o) {
-      chosenOrient = o;
-      document.getElementById('orient-port').classList.toggle('active', o === 'portrait');
-      document.getElementById('orient-land').classList.toggle('active', o === 'landscape');
-    }
+    function closePops() { document.querySelectorAll('.popup').forEach(p => p.classList.remove('open')); }
 
-    const mediumShadesDB = {
+    /* WIZARD (2 STEPS) */
+    let paperCls = 'paper-canson-smooth', medKey = 'gouache', medName = 'Gouache';
+    function openWizard() { go('wizard-screen'); showStep(1); }
+    function showStep(n) {
+      document.querySelectorAll('.wiz-step').forEach(s => s.classList.remove('active'));
+      document.getElementById('w-' + n).classList.add('active');
+    }
+    function setPaper(cls) { paperCls = cls; showStep(2); }
+
+    const brushesDB = {
+      gouache: [
+        { name: 'فرشة جواش مسطحة عريضة', cap: 'butt', mode: 'gouache' },
+        { name: 'فرشة جواش طويلة مدببة', cap: 'round', mode: 'gouache' },
+        { name: 'فرشة جواش مربعة', cap: 'square', mode: 'gouache' },
+        { name: 'فرشة جواش جافة خشنة', cap: 'round', mode: 'dry-gouache' }
+      ],
+      watercolor: [
+        { name: 'فرشة مائية ممتلئة (Mop)', cap: 'round', mode: 'watercolor' },
+        { name: 'فرشة غسيل مائي مسطحة', cap: 'butt', mode: 'watercolor' },
+        { name: 'فرشة مائية دقيقة', cap: 'round', mode: 'watercolor-fine' }
+      ],
+      wax: [
+        { name: 'قلم شمع عريض للتلوين', cap: 'round', mode: 'wax' },
+        { name: 'قلم شمع رفيع للتحديد', cap: 'round', mode: 'wax-fine' },
+        { name: 'طرف شمعي مائل للتظليل', cap: 'butt', mode: 'wax' }
+      ],
+      marker: [
+        { name: 'سن ماركر مشطوف عريض', cap: 'butt', mode: 'marker' },
+        { name: 'سن ماركر رفيع', cap: 'round', mode: 'marker' },
+        { name: 'سن ماركر فرشة مرن', cap: 'round', mode: 'marker' }
+      ],
+      default: [
+        { name: 'فرشة دائرية ناعمة', cap: 'round', mode: 'normal' },
+        { name: 'فرشة مسطحة', cap: 'butt', mode: 'normal' },
+        { name: 'قلم تظليل ناعم', cap: 'round', mode: 'pastel' }
+      ]
+    };
+
+    const shadesDB = {
       gouache: ['#F9D5E5','#EEAC99','#E06377','#C83349','#6A1B2E','#4A111F','#FCEADE','#F8B195','#F67280','#C06C84','#6C5B7B','#355C7D','#E2F0CB','#B5EAD7','#81B29A','#3D5A80','#293241','#1D3557','#FFF3B0','#E09F3E','#9E2A2B','#540B0E','#FFFFFF','#1C1C1C'],
       watercolor: ['#FAD2E1','#FDE2E4','#FFF1E6','#F0EFEB','#DFE7FD','#CDDAFD','#BEE1E6','#E2ECE9','#F0F7F4','#A8DADC','#457B9D','#1D3557','#FFCCD5','#FFB3C1','#FF8FA3','#C9184A','#800F2F','#590D22','#FFF3B0','#F4A261','#E76F51','#2A9D8F','#264653','#6D597A'],
-      charcoal: ['#FFFFFF','#F8F9FA','#E9ECEF','#DEE2E6','#CED4DA','#ADB5BD','#8D99AE','#6C757D','#495057','#343A40','#212529','#0B090A','#F5EBE0','#E3D5CA','#D5BDAF','#B08968','#7F5539','#582F0E','#D8E2DC','#ECE4DB','#FFE5D9','#9D8189','#4A4E69','#22223B'],
-      pastel: ['#FFCAD4','#F4ACB7','#9D8189','#D8E2DC','#FFE5D9','#FFCFD2','#F1C0E8','#CFBAF0','#A3C4F3','#90DBF4','#8EECF5','#98F5E1','#B9FBC0','#FDE4CF','#FFCFD2','#FBF8CC','#E2ECE9','#BEE1E6','#F0EFEB','#DFE7FD','#CDDAFD','#FFF1E6','#FFFFFF','#4A4E69'],
+      wax: ['#FF595E','#FFCA3A','#8AC926','#1982C4','#6A4C93','#FF924C','#FF99C8','#FCF6BD','#D0F4DE','#A9DEF9','#E4C1F9','#F15BB5','#FEE440','#00BBF9','#00F5D4','#9B5DE5','#8D5B4C','#5C4033','#FFFFFF','#ADB5BD','#495057','#212529','#6A1B2E','#C5A059'],
+      marker: ['#D90429','#EF233C','#FF758F','#FFB3C1','#FB8500','#FFB703','#8AC926','#2A9D8F','#00B4D8','#0077B6','#7209B7','#B5179E','#F72585','#4CC9F0','#80FFDB','#FFD166','#06D6A0','#118AB2','#073B4C','#6A1B2E','#ADB5BD','#495057','#212529','#FFFFFF'],
       default: ['#6A1B2E','#9E2A2B','#E07A5F','#F2CC8F','#81B29A','#3D405B','#264653','#2A9D8F','#E9C46A','#F4A261','#E76F51','#D8A7B1','#B56576','#6D597A','#355070','#EAAC8B','#E56B6F','#457B9D','#A8DADC','#F1FAEE','#8D5B4C','#5C4033','#FFFFFF','#1A1A1A']
     };
 
-    let layers = [], currentLayer = 0, activeTool = 'brush', activeBrushStyle = 'round', activeColor = '#6A1B2E', drawing = false, redoStack = [];
+    let layers = [], curL = 0, tool = 'brush', color = '#6A1B2E', isDraw = false, redoArr = [], curBrush = brushesDB.gouache[0];
 
-    function enterPaintStudio() {
-      goScreen('paint-screen');
-      const box = document.getElementById('paperContainer');
-      box.className = 'stack-box ' + chosenPaperClass;
-      box.style.width = chosenOrient === 'portrait' ? '360px' : '480px';
-      box.style.height = chosenOrient === 'portrait' ? '480px' : '350px';
-      document.getElementById('studioSummary').innerText = `(${chosenPaperName} • ${chosenMediumName})`;
-      document.getElementById('paletteHeader').innerText = `${chosenMediumName} Shades`;
+    function startPaint(k, n) {
+      medKey = k; medName = n;
+      go('paint-screen');
+      const box = document.getElementById('paperBox');
+      box.className = 'stack ' + paperCls;
+      document.getElementById('medLabel').innerText = `(${n})`;
+      document.getElementById('bTitle').innerText = `فرش ${n}`;
 
-      const shades = mediumShadesDB[chosenMediumKey] || mediumShadesDB.default;
-      const container = document.getElementById('shadesContainer');
-      container.innerHTML = '';
-      shades.forEach((hex, idx) => {
-        const b = document.createElement('div');
-        b.className = 'shade-btn' + (idx === 0 ? ' active' : '');
-        b.style.backgroundColor = hex;
-        b.onclick = () => {
-          document.querySelectorAll('.shade-btn').forEach(x => x.classList.remove('active'));
-          b.classList.add('active');
-          setActiveColor(hex);
+      const list = brushesDB[k] || brushesDB.default;
+      curBrush = list[0];
+      const bDiv = document.getElementById('brushesList');
+      bDiv.innerHTML = '';
+      list.forEach((b, i) => {
+        const r = document.createElement('div');
+        r.className = 'opt-row' + (i === 0 ? ' selected' : '');
+        r.style.color = '#4A111F';
+        r.innerText = b.name;
+        r.onclick = () => {
+          document.querySelectorAll('#brushesList .opt-row').forEach(x => x.classList.remove('selected'));
+          r.classList.add('selected');
+          curBrush = b;
+          tool = 'brush';
+          closePops();
         };
-        container.appendChild(b);
+        bDiv.appendChild(r);
       });
-      setActiveColor(shades[0]);
+
+      const sh = shadesDB[k] || shadesDB.default;
+      const sGrid = document.getElementById('shadesGrid');
+      sGrid.innerHTML = '';
+      sh.forEach(hex => {
+        const d = document.createElement('div');
+        d.className = 'dot';
+        d.style.background = hex;
+        d.onclick = () => { setColor(hex); closePops(); };
+        sGrid.appendChild(d);
+      });
+      setColor(sh[0]);
+
       box.innerHTML = '';
       layers = [];
-      createNewLayer('Layer 1');
+      addLayer('طبقة 1');
     }
 
-    function createNewLayer(title) {
-      const box = document.getElementById('paperContainer');
+    function addLayer(title) {
+      const box = document.getElementById('paperBox');
       const cvs = document.createElement('canvas');
-      cvs.width = parseInt(box.style.width);
-      cvs.height = parseInt(box.style.height);
-      cvs.className = 'draw-canvas';
+      cvs.width = 330; cvs.height = 430; cvs.className = 'p-cvs';
       box.appendChild(cvs);
-      layers.push({ name: title || 'Layer ' + (layers.length + 1), canvas: cvs, ctx: cvs.getContext('2d'), visible: true, undo: [] });
-      currentLayer = layers.length - 1;
-      bindCanvasDraw(cvs);
-      refreshLayersPanel();
+      layers.push({ name: title || 'طبقة ' + (layers.length + 1), cvs, ctx: cvs.getContext('2d'), vis: true, undo: [] });
+      curL = layers.length - 1;
+      bindDraw(cvs);
+      renderLayers();
     }
 
-    function refreshLayersPanel() {
-      const el = document.getElementById('layersBox');
+    function renderLayers() {
+      const el = document.getElementById('layersList');
       el.innerHTML = '';
-      [...layers].reverse().forEach((l, rIdx) => {
-        const idx = layers.length - 1 - rIdx;
-        const div = document.createElement('div');
-        div.style.cssText = `display:flex; justify-content:space-between; padding:5px 8px; border-radius:8px; border:1px solid var(--border-gold); background:${idx===currentLayer?'#EFE2D3':'var(--ivory)'}; font-size:0.85rem; cursor:pointer;`;
-        div.innerHTML = `<span onclick="currentLayer=${idx}; refreshLayersPanel();">${l.name}</span><span onclick="toggleLayer(${idx})">${l.visible?'👁️':'🚫'}</span>`;
-        el.appendChild(div);
+      [...layers].reverse().forEach((l, ri) => {
+        const i = layers.length - 1 - ri;
+        const d = document.createElement('div');
+        d.style.cssText = `display:flex; justify-content:space-between; padding:8px 10px; border-radius:10px; background:${i===curL?'#C5A059':'rgba(255,255,255,0.1)'}; color:${i===curL?'#4A111F':'#fff'}; font-weight:700;`;
+        d.innerHTML = `<span onclick="curL=${i}; renderLayers();">${l.name}</span><span onclick="togVis(${i})">${l.vis?'👁️':'🚫'}</span>`;
+        el.appendChild(d);
       });
     }
+    function togVis(i) { layers[i].vis = !layers[i].vis; layers[i].cvs.style.display = layers[i].vis ? 'block' : 'none'; renderLayers(); }
 
-    function toggleLayer(i) { layers[i].visible = !layers[i].visible; layers[i].canvas.style.display = layers[i].visible ? 'block' : 'none'; refreshLayersPanel(); }
-    function selectPaintTool(t) {
-      activeTool = t;
-      document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
-      const btn = document.getElementById('tool-' + t);
-      if (btn) btn.classList.add('active');
+    function setTool(t) {
+      tool = t;
+      closePops();
+      if (t === 'text') {
+        const txt = prompt('اكتب النص:');
+        if (txt) {
+          const L = layers[curL]; L.undo.push(L.cvs.toDataURL());
+          L.ctx.font = 'bold 26px Cairo, sans-serif'; L.ctx.fillStyle = color; L.ctx.fillText(txt, 80, 200);
+        }
+      }
     }
-    function setBrushStyle(style, el) {
-      activeBrushStyle = style;
-      document.querySelectorAll('.b-type').forEach(b => b.classList.remove('active'));
-      el.classList.add('active');
-      selectPaintTool('brush');
-    }
-    function setActiveColor(hex) {
-      activeColor = hex;
-      document.getElementById('freeColorPicker').value = hex;
-      if (activeTool === 'eraser' || activeTool === 'picker') selectPaintTool('brush');
-    }
+    function toggleEraser() { tool = tool === 'eraser' ? 'brush' : 'eraser'; alert(tool === 'eraser' ? 'الممحاة مفعلة' : 'الفرشاة مفعلة'); }
+    function setColor(hex) { color = hex; document.getElementById('cBox').style.background = hex; document.getElementById('cPick').value = hex; if (tool === 'eraser' || tool === 'picker') tool = 'brush'; }
 
-    function bindCanvasDraw(cvs) {
-      const coords = (e) => {
+    function bindDraw(cvs) {
+      const pos = (e) => {
         const r = cvs.getBoundingClientRect();
         const cx = e.touches ? e.touches[0].clientX : e.clientX;
         const cy = e.touches ? e.touches[0].clientY : e.clientY;
@@ -601,130 +499,157 @@
       };
       const down = (e) => {
         e.preventDefault();
-        const L = layers[currentLayer];
-        if (!L || !L.visible) return;
-        const p = coords(e);
-        if (activeTool === 'picker') {
+        const L = layers[curL]; if (!L || !L.vis) return;
+        const p = pos(e);
+        if (tool === 'picker') {
           const d = L.ctx.getImageData(p.x, p.y, 1, 1).data;
-          if (d[3] > 0) setActiveColor('#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join(''));
-          return;
+          if (d[3] > 0) setColor('#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join(''));
+          tool = 'brush'; return;
         }
-        L.undo.push(L.canvas.toDataURL());
-        if (L.undo.length > 15) L.undo.shift();
-        redoStack = [];
-        drawing = true;
-        L.ctx.beginPath();
-        L.ctx.moveTo(p.x, p.y);
+        if (tool === 'bucket') {
+          L.undo.push(L.cvs.toDataURL()); L.ctx.fillStyle = color;
+          L.ctx.globalAlpha = document.getElementById('alpha').value / 100;
+          L.ctx.fillRect(0, 0, cvs.width, cvs.height); return;
+        }
+        L.undo.push(L.cvs.toDataURL()); if (L.undo.length > 15) L.undo.shift();
+        redoArr = []; isDraw = true; L.ctx.beginPath(); L.ctx.moveTo(p.x, p.y);
       };
       const move = (e) => {
-        if (!drawing) return;
-        e.preventDefault();
-        const L = layers[currentLayer];
-        const ctx = L.ctx;
-        const p = coords(e);
-        const thick = parseInt(document.getElementById('rngThick').value);
-        const alpha = parseInt(document.getElementById('rngAlpha').value) / 100;
-        ctx.lineCap = activeBrushStyle === 'flat' ? 'butt' : 'round';
-        ctx.lineJoin = activeBrushStyle === 'flat' ? 'miter' : 'round';
+        if (!isDraw) return; e.preventDefault();
+        const L = layers[curL], ctx = L.ctx, p = pos(e);
+        const sz = parseInt(document.getElementById('thick').value);
+        const al = parseInt(document.getElementById('alpha').value) / 100;
 
-        if (activeTool === 'eraser') {
-          ctx.globalCompositeOperation = 'destination-out'; ctx.globalAlpha = 1; ctx.lineWidth = thick; ctx.shadowBlur = 0;
-        } else if (activeTool === 'blender') {
-          ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = activeColor; ctx.globalAlpha = 0.08; ctx.lineWidth = thick * 1.4; ctx.shadowBlur = thick * 0.8; ctx.shadowColor = activeColor;
-        } else if (activeTool === 'gel') {
-          ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = activeColor; ctx.globalAlpha = 1; ctx.lineWidth = Math.max(2, thick * 0.25); ctx.shadowBlur = 0;
+        if (tool === 'eraser') {
+          ctx.globalCompositeOperation = 'destination-out'; ctx.globalAlpha = 1; ctx.lineWidth = sz; ctx.lineCap = 'round'; ctx.shadowBlur = 0;
+          ctx.lineTo(p.x, p.y); ctx.stroke();
+        } else if (tool === 'smudge' || tool === 'blur') {
+          ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = color; ctx.globalAlpha = 0.08;
+          ctx.lineWidth = sz * 1.4; ctx.lineCap = 'round'; ctx.shadowBlur = sz * 0.9; ctx.shadowColor = color;
+          ctx.lineTo(p.x, p.y); ctx.stroke();
+        } else if (tool === 'gel') {
+          ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = color; ctx.globalAlpha = 1;
+          ctx.lineWidth = Math.max(2, sz * 0.25); ctx.lineCap = 'round'; ctx.shadowBlur = 0;
+          ctx.lineTo(p.x, p.y); ctx.stroke();
         } else {
-          ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = activeColor;
-          ctx.lineWidth = activeBrushStyle === 'pointed' ? Math.max(1, thick * 0.35) : thick;
-          let medAlpha = alpha, blur = 0;
-          if (chosenMediumKey === 'watercolor') { medAlpha = alpha * 0.25; blur = thick * 0.6; }
-          else if (chosenMediumKey === 'pastel' || chosenMediumKey === 'charcoal') { medAlpha = alpha * 0.6; blur = thick * 0.4; }
-          else if (chosenMediumKey === 'marker') { medAlpha = alpha * 0.45; }
-          if (activeBrushStyle === 'airbrush') blur = thick * 0.8;
-          ctx.globalAlpha = medAlpha; ctx.shadowBlur = blur; ctx.shadowColor = activeColor;
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = color; ctx.fillStyle = color;
+          ctx.lineCap = curBrush.cap || 'round';
+          const m = curBrush.mode;
+
+          if (m === 'gouache') {
+            ctx.globalAlpha = al; ctx.lineWidth = sz; ctx.shadowBlur = 0;
+            ctx.lineTo(p.x, p.y); ctx.stroke();
+          } else if (m === 'dry-gouache' || m === 'wax' || m === 'wax-fine') {
+            ctx.globalAlpha = al * 0.85; ctx.shadowBlur = 0;
+            const dots = m === 'wax-fine' ? 8 : 18;
+            for (let i = 0; i < dots; i++) {
+              const rx = p.x + (Math.random() - 0.5) * sz;
+              const ry = p.y + (Math.random() - 0.5) * sz;
+              ctx.fillRect(rx, ry, 2.2, 2.2);
+            }
+          } else if (m === 'watercolor' || m === 'watercolor-fine') {
+            ctx.globalAlpha = al * 0.22; ctx.lineWidth = sz;
+            ctx.shadowBlur = sz * 0.65; ctx.shadowColor = color;
+            ctx.lineTo(p.x, p.y); ctx.stroke();
+          } else if (m === 'marker') {
+            ctx.globalAlpha = al * 0.42; ctx.lineWidth = sz; ctx.shadowBlur = 0;
+            ctx.lineTo(p.x, p.y); ctx.stroke();
+          } else {
+            ctx.globalAlpha = al * 0.75; ctx.lineWidth = sz; ctx.shadowBlur = m === 'pastel' ? sz * 0.4 : 0; ctx.shadowColor = color;
+            ctx.lineTo(p.x, p.y); ctx.stroke();
+          }
         }
-        ctx.lineTo(p.x, p.y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.x, p.y);
+        ctx.beginPath(); ctx.moveTo(p.x, p.y);
       };
-      const up = () => { drawing = false; };
+      const up = () => isDraw = false;
       cvs.addEventListener('mousedown', down); cvs.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
       cvs.addEventListener('touchstart', down, { passive: false }); cvs.addEventListener('touchmove', move, { passive: false }); cvs.addEventListener('touchend', up);
     }
 
-    function undoStroke() {
-      const L = layers[currentLayer];
-      if (L && L.undo.length > 0) {
-        redoStack.push(L.canvas.toDataURL());
+    function undo() {
+      const L = layers[curL];
+      if (L && L.undo.length) {
+        redoArr.push(L.cvs.toDataURL());
         const img = new Image(); img.src = L.undo.pop();
-        img.onload = () => { L.ctx.clearRect(0, 0, L.canvas.width, L.canvas.height); L.ctx.drawImage(img, 0, 0); };
+        img.onload = () => { L.ctx.clearRect(0, 0, 330, 430); L.ctx.drawImage(img, 0, 0); };
       }
     }
-    function redoStroke() {
-      const L = layers[currentLayer];
-      if (L && redoStack.length > 0) {
-        L.undo.push(L.canvas.toDataURL());
-        const img = new Image(); img.src = redoStack.pop();
-        img.onload = () => { L.ctx.clearRect(0, 0, L.canvas.width, L.canvas.height); L.ctx.drawImage(img, 0, 0); };
+    function redo() {
+      const L = layers[curL];
+      if (L && redoArr.length) {
+        L.undo.push(L.cvs.toDataURL());
+        const img = new Image(); img.src = redoArr.pop();
+        img.onload = () => { L.ctx.clearRect(0, 0, 330, 430); L.ctx.drawImage(img, 0, 0); };
       }
     }
-    function clearCurrentLayer() { const L = layers[currentLayer]; if (L) { L.undo.push(L.canvas.toDataURL()); L.ctx.clearRect(0, 0, L.canvas.width, L.canvas.height); } }
-    function exportPaintData() {
-      const box = document.getElementById('paperContainer');
-      const out = document.createElement('canvas'); out.width = parseInt(box.style.width); out.height = parseInt(box.style.height);
-      const octx = out.getContext('2d'); octx.fillStyle = getComputedStyle(box).backgroundColor; octx.fillRect(0, 0, out.width, out.height);
-      layers.forEach(l => { if (l.visible) octx.drawImage(l.canvas, 0, 0); });
+    function clearLayer() { const L = layers[curL]; if (L) { L.undo.push(L.cvs.toDataURL()); L.ctx.clearRect(0, 0, 330, 430); } }
+    function getPaintImg() {
+      const box = document.getElementById('paperBox');
+      const out = document.createElement('canvas'); out.width = 330; out.height = 430;
+      const c = out.getContext('2d'); c.fillStyle = getComputedStyle(box).backgroundColor; c.fillRect(0, 0, 330, 430);
+      layers.forEach(l => { if (l.vis) c.drawImage(l.cvs, 0, 0); });
       return out.toDataURL('image/png');
     }
-    function exportPaintImg() { const a = document.createElement('a'); a.download = 'ARTORA-Paint.png'; a.href = exportPaintData(); a.click(); }
+    function exportPaint() { const a = document.createElement('a'); a.download = 'ARTORA-Paint.png'; a.href = getPaintImg(); a.click(); }
 
-    let cBoard;
-    function openDesignStudio() {
-      goScreen('design-screen');
-      if (!cBoard) { cBoard = new fabric.Canvas('canvaBoard', { backgroundColor: '#FFFFFF' }); runUniversalSearch('ramadan'); }
+    /* DESIGN STUDIO (CANVA) */
+    let dCvs;
+    function openDesign() {
+      go('design-screen');
+      if (!dCvs) { dCvs = new fabric.Canvas('dCanvas', { backgroundColor: '#FFFFFF' }); searchAll('ramadan'); }
     }
-    const arToEnDict = { 'رمضان': 'ramadan', 'فانوس': 'lantern', 'هلال': 'crescent', 'مسجد': 'mosque', 'وردة': 'flower', 'ورد': 'rose', 'زهور': 'flowers', 'خطوط': 'line', 'خط': 'line', 'إطار': 'frame', 'نجمة': 'star', 'قلب': 'heart' };
-    async function runUniversalSearch(rawQ) {
-      let q = rawQ.trim().toLowerCase();
-      if (arToEnDict[q]) q = arToEnDict[q];
-      const grid = document.getElementById('canvaSearchResults');
-      grid.innerHTML = '<span style="font-size:0.8rem;">Loading...</span>';
+    const dict = { 'رمضان':'ramadan','فانوس':'lantern','هلال':'crescent','مسجد':'mosque','وردة':'flower','ورد':'rose','خطوط':'line','خط':'line','إطار':'frame','زخارف':'ornament','نجمة':'star','قلب':'heart' };
+    async function searchAll(raw) {
+      let q = raw.trim().toLowerCase();
+      if (dict[q]) q = dict[q];
+      const strip = document.getElementById('resStrip');
+      strip.innerHTML = '<span style="font-size:0.85rem;">جاري البحث...</span>';
       try {
-        const res = await fetch(`https://iconify.design{encodeURIComponent(q)}&limit=24`);
+        const res = await fetch(`https://iconify.design{encodeURIComponent(q)}&limit=40`);
         const data = await res.json();
-        grid.innerHTML = '';
-        (data.icons || []).forEach(icon => {
-          const url = `https://iconify.design{icon}.svg?color=%236A1B2E`;
-          const card = document.createElement('div'); card.className = 'thumb-card'; card.innerHTML = `<img src="${url}">`;
-          card.onclick = () => {
+        strip.innerHTML = '';
+        (data.icons || []).forEach(ic => {
+          const url = `https://iconify.design{ic}.svg?color=%236A1B2E`;
+          const div = document.createElement('div'); div.className = 'res-item'; div.innerHTML = `<img src="${url}">`;
+          div.onclick = () => {
             fabric.loadSVGFromURL(url, (objs, opts) => {
-              const g = fabric.util.groupSVGElements(objs, opts); g.scaleToWidth(110); g.set({ left: 170, top: 170 }); cBoard.add(g).setActiveObject(g);
+              const g = fabric.util.groupSVGElements(objs, opts); g.scaleToWidth(100); g.set({ left: 120, top: 140 }); dCvs.add(g).setActiveObject(g);
             });
           };
-          grid.appendChild(card);
+          strip.appendChild(div);
         });
-      } catch (e) { grid.innerHTML = '<span>Check connection</span>'; }
+      } catch (e) { strip.innerHTML = '<span>تأكد من الإنترنت</span>'; }
     }
-    function insertText(t) { const obj = new fabric.IText(t, { left: 140, top: 200, fontFamily: 'Aref Ruqaa', fill: '#6A1B2E', fontSize: 36 }); cBoard.add(obj).setActiveObject(obj); }
-    function insertShape(type) { const s = type === 'circle' ? new fabric.Circle({ radius: 45, fill: '#C5A059', left: 180, top: 180 }) : new fabric.Rect({ width: 90, height: 90, fill: '#6A1B2E', left: 180, top: 180 }); cBoard.add(s).setActiveObject(s); }
-    function insertUploadedImg(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => fabric.Image.fromURL(ev.target.result, (im) => { im.scaleToWidth(200); cBoard.add(im).setActiveObject(im); }); r.readAsDataURL(f); }
-    function colorActiveObj(c) { const o = cBoard.getActiveObject(); if (!o) return; if (o.set) o.set('fill', c); if (o._objects) o._objects.forEach(sub => sub.set('fill', c)); cBoard.renderAll(); }
-    function bgCanvaBoard(c) { cBoard.setBackgroundColor(c, cBoard.renderAll.bind(cBoard)); }
-    function fontActiveObj(f) { const o = cBoard.getActiveObject(); if (o && o.type === 'i-text') { o.set('fontFamily', f); cBoard.renderAll(); } }
-    function duplicateObj() { const o = cBoard.getActiveObject(); if (o) o.clone(c => { c.set({ left: o.left + 20, top: o.top + 20 }); cBoard.add(c); }); }
-    function deleteObj() { const o = cBoard.getActiveObject(); if (o) cBoard.remove(o); }
-    function exportCanvaDesign() { const a = document.createElement('a'); a.download = 'ARTORA-Design.png'; a.href = cBoard.toDataURL({ format: 'png', multiplier: 2 }); a.click(); }
+    function addText(t) { const o = new fabric.IText(t, { left: 100, top: 150, fontFamily: 'Aref Ruqaa', fill: '#6A1B2E', fontSize: 34 }); dCvs.add(o).setActiveObject(o); }
+    function addShape(type) {
+      let s;
+      if (type === 'circle') s = new fabric.Circle({ radius: 45, fill: '#C5A059', left: 120, top: 140 });
+      else if (type === 'rect') s = new fabric.Rect({ width: 90, height: 90, fill: '#6A1B2E', left: 120, top: 140 });
+      else s = new fabric.Triangle({ width: 90, height: 90, fill: '#C5A059', left: 120, top: 140 });
+      dCvs.add(s).setActiveObject(s);
+    }
+    function addPhoto(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => fabric.Image.fromURL(ev.target.result, im => { im.scaleToWidth(180); dCvs.add(im).setActiveObject(im); }); r.readAsDataURL(f); }
+    function setObjCol(c) { const o = dCvs.getActiveObject(); if (!o) return; if (o.set) o.set('fill', c); if (o._objects) o._objects.forEach(x => x.set('fill', c)); dCvs.renderAll(); }
+    function setFont(f) { const o = dCvs.getActiveObject(); if (o && o.type === 'i-text') { o.set('fontFamily', f); dCvs.renderAll(); } }
+    function dupObj() { const o = dCvs.getActiveObject(); if (o) o.clone(c => { c.set({ left: o.left + 15, top: o.top + 15 }); dCvs.add(c); }); }
+    function delObj() { const o = dCvs.getActiveObject(); if (o) dCvs.remove(o); }
+    function frontObj() { const o = dCvs.getActiveObject(); if (o) dCvs.bringForward(o); }
+    function exportDesign() { const a = document.createElement('a'); a.download = 'ARTORA-Design.png'; a.href = dCvs.toDataURL({ format: 'png', multiplier: 2 }); a.click(); }
 
-    function saveCurrentArtwork(type) {
-      const data = type === 'paint' ? exportPaintData() : cBoard.toDataURL();
-      const arr = JSON.parse(localStorage.getItem('artora_saved') || '[]');
-      arr.unshift({ type: type.toUpperCase(), date: new Date().toLocaleDateString(), img: data });
-      localStorage.setItem('artora_saved', JSON.stringify(arr));
-      alert('Saved to My Gallery!');
+    /* GALLERY */
+    function saveWork(type) {
+      const img = type === 'paint' ? getPaintImg() : dCvs.toDataURL();
+      const arr = JSON.parse(localStorage.getItem('artora_gal') || '[]');
+      arr.unshift({ type: type.toUpperCase(), date: new Date().toLocaleDateString(), img });
+      localStorage.setItem('artora_gal', JSON.stringify(arr));
+      alert('تم الحفظ في المعرض!');
     }
     function openGallery() {
-      goScreen('gallery-screen');
-      const g = document.getElementById('galleryGrid');
-      const arr = JSON.parse(localStorage.getItem('artora_saved') || '[]');
-      g.innerHTML = arr.length ? arr.map(it => `<div style="background:var(--ivory); border:1.5px solid var(--antique-gold); border-radius:12px; padding:8px; text-align:center;"><img src="${it.img}" style="width:100%; height:140px; object-fit:contain;"><p style="font-weight:700; margin-top:6px;">${it.type} (${it.date})</p></div>`).join('') : '<p>No saved works yet.</p>';
+      go('gallery-screen');
+      const g = document.getElementById('galGrid');
+      const arr = JSON.parse(localStorage.getItem('artora_gal') || '[]');
+      g.innerHTML = arr.length ? arr.map(it => `<div style="background:var(--ivory); border:1.5px solid var(--gold); border-radius:12px; padding:8px; text-align:center;"><img src="${it.img}" style="width:100%; height:130px; object-fit:contain;"><p style="font-weight:700; margin-top:6px;">${it.type}</p></div>`).join('') : '<p>لا توجد أعمال محفوظة بعد.</p>';
     }
   </script>
 </body>
