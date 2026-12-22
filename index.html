@@ -6,8 +6,7 @@
   <title>Gelora</title>
   <meta name="application-name" content="Gelora">
   <meta name="apple-mobile-web-app-title" content="Gelora">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="file_00000000cb6082108631ded337726a41.png">
   <link rel="apple-touch-icon" href="file_00000000cb6082108631ded337726a41.png">
   <link href="https://googleapis.com" rel="stylesheet">
@@ -20,9 +19,9 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body { font-family: 'Cormorant Garamond', serif; background: var(--cream); color: var(--burgundy); min-height: 100vh; overflow: hidden; }
+    body { font-family: 'Cormorant Garamond', serif; background: var(--cream); color: var(--burgundy); width: 100vw; height: 100vh; overflow: hidden; }
 
-    /* ================= 1. SPLASH SCREEN WITH WRITING QUILL (2 SECONDS) ================= */
+    /* ================= 1. SPLASH SCREEN WITH WRITING QUILL ================= */
     #splash {
       position: fixed; inset: 0;
       background: radial-gradient(circle at center, #FFFFF0 0%, #EFE7DA 65%, #DFC3C8 100%);
@@ -32,41 +31,23 @@
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 
     .writing-stage {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 30px;
-      direction: ltr;
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 30px; direction: ltr;
     }
 
     .splash-title {
-      font-family: 'Great Vibes', cursive;
-      font-size: 5.8rem;
-      color: var(--burgundy);
-      line-height: 1.1;
-      white-space: nowrap;
-      overflow: hidden;
-      width: 0;
+      font-family: 'Great Vibes', cursive; font-size: 5.8rem; color: var(--burgundy);
+      line-height: 1.1; white-space: nowrap; overflow: hidden; width: 0;
       animation: revealWord 1.7s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
     }
 
     .classic-quill {
-      position: absolute;
-      width: 58px;
-      height: 58px;
-      left: 20px;
-      top: 12px;
-      pointer-events: none;
-      filter: drop-shadow(0 4px 6px rgba(106, 27, 46, 0.25));
+      position: absolute; width: 58px; height: 58px; left: 20px; top: 12px;
+      pointer-events: none; filter: drop-shadow(0 4px 6px rgba(106, 27, 46, 0.25));
       animation: moveQuill 1.7s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
     }
 
-    @keyframes revealWord {
-      0%   { width: 0; }
-      100% { width: 255px; }
-    }
-
+    @keyframes revealWord { 0% { width: 0; } 100% { width: 255px; } }
     @keyframes moveQuill {
       0%   { transform: translate(0px, 10px) rotate(-10deg); }
       25%  { transform: translate(65px, -4px) rotate(4deg); }
@@ -79,23 +60,27 @@
     .fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--burgundy), var(--gold)); animation: load 2s ease-out forwards; }
     @keyframes load { to { width: 100%; } }
 
-    /* ================= 2. HOME SCREEN (FULL PORTRAIT GELORA) ================= */
+    /* ================= 2. HOME SCREEN (FULL PORTRAIT IMAGE) ================= */
     #home-screen {
       position: relative;
       width: 100vw;
       height: 100vh;
       overflow: hidden;
-      background-color: #E6D2C5;
-      background-image: url('بدون اسم 191_20261222233214.png');
-      background-repeat: no-repeat;
-      background-position: center center;
-      background-size: 100% 100%;
+    }
+    .bg-full-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      z-index: 1;
     }
 
     .hotspot {
       position: absolute;
       cursor: pointer;
       border-radius: 22px;
+      z-index: 10;
       transition: background 0.2s, box-shadow 0.2s;
     }
     .hotspot:active {
@@ -124,16 +109,15 @@
 
   <!-- HOME SCREEN -->
   <section id="home-screen">
-    <div class="hotspot spot-paint" onclick="alert('جاهز للمرحلة الثانية: استوديو الرسم Paint!')" title="Paint"></div>
-    <div class="hotspot spot-design" onclick="alert('جاهز للمرحلة الثالثة: استوديو التصميم Design!')" title="Design"></div>
+    <img class="bg-full-img" src="بدون%20اسم%20191_20261222233214.png" alt="Gelora Home">
+    <div class="hotspot spot-paint" onclick="alert('جاهز لربط استوديو الرسم Paint!')" title="Paint"></div>
+    <div class="hotspot spot-design" onclick="alert('جاهز لربط استوديو التصميم Design!')" title="Design"></div>
   </section>
 
   <script>
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        document.getElementById('splash').classList.add('hide');
-      }, 2000);
-    });
+    setTimeout(() => {
+      document.getElementById('splash').classList.add('hide');
+    }, 2000);
   </script>
 </body>
 </html>
