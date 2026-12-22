@@ -3,31 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ARTORA</title>
-  <meta name="application-name" content="ARTORA">
-  <meta name="apple-mobile-web-app-title" content="ARTORA">
+  <title>Gelora</title>
+  <meta name="application-name" content="Gelora">
+  <meta name="apple-mobile-web-app-title" content="Gelora">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="icon" type="image/png" href="بدون اسم190_20261221050133.png">
-  <link rel="apple-touch-icon" href="بدون اسم190_20261221050133.png">
+  <link rel="icon" type="image/png" href="file_00000000cb6082108631ded337726a41.png">
+  <link rel="apple-touch-icon" href="file_00000000cb6082108631ded337726a41.png">
   <link href="https://googleapis.com" rel="stylesheet">
 
   <style>
     :root {
       --burgundy: #6A1B2E;
-      --burgundy-dark: #4A111F;
       --cream: #FBF8F3;
-      --beige: #EFE7DA;
       --gold: #C5A059;
-      --ivory: #FFFFF0;
-      --panel: rgba(253, 250, 245, 0.96);
-      --border: rgba(197, 160, 89, 0.65);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body { font-family: 'Cormorant Garamond', serif; background: var(--cream); color: var(--burgundy); min-height: 100vh; overflow-x: hidden; }
+    body { font-family: 'Cormorant Garamond', serif; background: var(--cream); color: var(--burgundy); min-height: 100vh; overflow: hidden; }
 
-    /* ================= SPLASH SCREEN (2 SECONDS) ================= */
+    /* ================= 1. SPLASH SCREEN WITH WRITING QUILL (2 SECONDS) ================= */
     #splash {
       position: fixed; inset: 0;
       background: radial-gradient(circle at center, #FFFFF0 0%, #EFE7DA 65%, #DFC3C8 100%);
@@ -35,920 +30,110 @@
       transition: opacity 0.6s ease, visibility 0.6s ease;
     }
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-title {
-      font-family: 'Great Vibes', cursive; font-size: 5.8rem; color: var(--burgundy);
-      line-height: 1; text-shadow: 0 4px 15px rgba(106, 27, 46, 0.15);
-      animation: floatLogo 2s ease-in-out infinite;
+
+    .writing-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 30px;
+      direction: ltr;
     }
-    .bar { width: 180px; height: 3px; background: rgba(106,27,46,0.15); border-radius: 4px; margin-top: 16px; overflow: hidden; }
+
+    .splash-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 5.8rem;
+      color: var(--burgundy);
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: revealWord 1.7s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+
+    .classic-quill {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      left: 20px;
+      top: 12px;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(106, 27, 46, 0.25));
+      animation: moveQuill 1.7s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+
+    @keyframes revealWord {
+      0%   { width: 0; }
+      100% { width: 255px; }
+    }
+
+    @keyframes moveQuill {
+      0%   { transform: translate(0px, 10px) rotate(-10deg); }
+      25%  { transform: translate(65px, -4px) rotate(4deg); }
+      50%  { transform: translate(130px, 8px) rotate(-8deg); }
+      75%  { transform: translate(195px, -3px) rotate(3deg); }
+      100% { transform: translate(248px, 4px) rotate(-5deg); }
+    }
+
+    .bar { width: 190px; height: 3px; background: rgba(106,27,46,0.15); border-radius: 4px; margin-top: 14px; overflow: hidden; }
     .fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--burgundy), var(--gold)); animation: load 2s ease-out forwards; }
     @keyframes load { to { width: 100%; } }
-    @keyframes floatLogo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
-    .screen { display: none; min-height: 100vh; flex-direction: column; }
-    .screen.active { display: flex; }
-
-    /* ================= 1. HOME SCREEN (BEIGE & BURGUNDY + 2 BOXES) ================= */
+    /* ================= 2. HOME SCREEN (FULL PORTRAIT GELORA) ================= */
     #home-screen {
-      position: relative; width: 100vw; height: 100vh; overflow: hidden;
-      background:
-        radial-gradient(circle at 80% 15%, rgba(255, 250, 240, 0.75) 0%, transparent 45%),
-        linear-gradient(135deg, rgba(247, 239, 229, 0.88) 0%, rgba(235, 221, 206, 0.85) 60%, rgba(106, 27, 46, 0.18) 100%),
-        url('IMG-20261221-WA0007.jpg') no-repeat center center/100% 100%;
-      align-items: center; justify-content: center; padding: 20px; text-align: center;
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #E6D2C5;
+      background-image: url('بدون اسم 191_20261222233214.png');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: 100% 100%;
     }
 
-    .home-hero-card {
-      background: rgba(253, 250, 245, 0.86);
-      backdrop-filter: blur(8px);
-      border: 2px solid var(--gold);
-      border-radius: 26px;
-      padding: 28px 18px;
-      width: 100%;
-      max-width: 420px;
-      box-shadow: 0 18px 45px rgba(74, 17, 31, 0.18);
-    }
-    .home-logo { font-family: 'Great Vibes', cursive; font-size: 4.6rem; color: var(--burgundy); line-height: 1; }
-    .home-sub { font-style: italic; font-size: 1.15rem; color: var(--burgundy); margin: 4px 0 24px; letter-spacing: 0.5px; }
-
-    /* Two Boxes Side by Side: PAINT & MY GALLERY */
-    .two-boxes-row {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-    }
-    .ornate-box {
-      background: var(--ivory);
-      border: 2px solid var(--gold);
-      border-radius: 18px;
-      padding: 20px 10px;
+    .hotspot {
+      position: absolute;
       cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-      box-shadow: inset 0 0 0 3px var(--ivory), inset 0 0 0 4px rgba(197, 160, 89, 0.45), 0 8px 20px rgba(106, 27, 46, 0.1);
-      transition: transform 0.2s, box-shadow 0.2s;
+      border-radius: 22px;
+      transition: background 0.2s, box-shadow 0.2s;
     }
-    .ornate-box:active, .ornate-box:hover {
-      transform: translateY(-3px);
-      box-shadow: inset 0 0 0 3px var(--ivory), inset 0 0 0 4px var(--gold), 0 12px 26px rgba(106, 27, 46, 0.2);
+    .hotspot:active {
+      background: rgba(197, 160, 89, 0.28);
+      box-shadow: 0 0 22px rgba(197, 160, 89, 0.65);
     }
-    .box-title { font-family: 'Cinzel', serif; font-size: 1.15rem; font-weight: 700; color: var(--burgundy); letter-spacing: 1px; }
-    .box-pill {
-      background: var(--burgundy); color: var(--ivory); padding: 6px 14px; border-radius: 20px;
-      font-size: 0.85rem; font-weight: 700; width: 92%;
-    }
-
-    /* ================= 2. IBIS PAINT STUDIO ================= */
-    #paint-screen { height: 100vh; overflow: hidden; background: #FFFFFF; }
-
-    .ibis-header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 6px 12px; background: #FFFFFF; border-bottom: 1px solid rgba(106,27,46,0.15);
-    }
-    .logo-script { font-family: 'Great Vibes', cursive; font-size: 2.1rem; color: var(--burgundy); line-height: 1; cursor: pointer; }
-    .btn {
-      padding: 5px 12px; border-radius: 18px; border: 1.5px solid var(--gold); background: var(--ivory);
-      color: var(--burgundy); font-family: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer;
-    }
-    .btn.active { background: var(--burgundy); color: var(--ivory); border-color: var(--burgundy); }
-
-    .ibis-sub-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 6px 10px; background: #FFFFFF; border-bottom: 1.5px solid var(--burgundy);
-    }
-    .circle-burgundy {
-      width: 34px; height: 34px; border-radius: 50%; background: var(--burgundy);
-      color: #FFFFFF; border: none; display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.95rem; cursor: pointer;
-    }
-
-    .ibis-viewport {
-      flex: 1; position: relative; overflow: hidden; background: #F5EFE8;
-      display: flex; align-items: center; justify-content: center; touch-action: none;
-    }
-    .zoom-wrapper { transform-origin: center center; transition: transform 0.04s linear; }
-    .canvas-frame {
-      position: relative; width: 340px; height: 460px; background: #FFFFFF;
-      border: 2px solid var(--burgundy); box-shadow: 0 6px 24px rgba(0,0,0,0.12);
-    }
-    .p-layer { position: absolute; top: 0; left: 0; touch-action: none; }
-
-    .ibis-sliders-box {
-      padding: 6px 12px; background: #FFFFFF; border-top: 1.5px solid var(--burgundy);
-      display: flex; flex-direction: column; gap: 6px;
-    }
-    .ibis-s-row { display: flex; align-items: center; gap: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--burgundy); }
-    .ibis-s-row span.val { width: 34px; text-align: center; }
-    .pm-btn {
-      width: 24px; height: 24px; border-radius: 50%; background: var(--burgundy); color: #fff;
-      border: none; font-weight: 700; font-size: 1rem; line-height: 1; cursor: pointer;
-    }
-    .ibis-s-row input[type="range"] { flex: 1; accent-color: var(--burgundy); }
-
-    .ibis-footer-bar {
-      display: flex; justify-content: space-around; align-items: center;
-      background: var(--burgundy); color: #FFFFFF; padding: 8px 4px; z-index: 60;
-    }
-    .f-icon-btn { background: none; border: none; color: #FFFFFF; font-size: 1.25rem; cursor: pointer; padding: 4px 8px; }
-    .size-badge-circle {
-      width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #fff;
-      background: #2B0912; color: #fff; font-family: 'Cairo', sans-serif; font-size: 0.75rem;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
-    .color-square-btn { width: 32px; height: 32px; border-radius: 6px; border: 2px solid #FFFFFF; cursor: pointer; }
-    .layer-count-box { border: 1.5px solid #fff; border-radius: 4px; padding: 1px 6px; font-size: 0.8rem; font-weight: 700; }
-
-    /* ================= IBIS 125-BRUSH LIBRARY MODAL ================= */
-    .ibis-modal {
-      position: fixed; bottom: 56px; left: 50%; transform: translateX(-50%);
-      width: 95%; max-width: 410px; background: #2D2624;
-      color: #FFFFFF; border: 1.5px solid var(--gold); border-radius: 16px;
-      padding: 10px; z-index: 120; display: none; max-height: 78vh; overflow: hidden;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.5); font-family: 'Cairo', sans-serif;
-    }
-    .ibis-modal.open { display: flex; flex-direction: column; }
-    .m-head {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 6px; margin-bottom: 6px; font-weight: 700; font-size: 0.95rem;
-    }
-
-    .brush-preview-box {
-      background-image: linear-gradient(45deg, #444 25%, transparent 25%), linear-gradient(-45deg, #444 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #444 75%), linear-gradient(-45deg, transparent 75%, #444 75%);
-      background-size: 14px 14px; background-color: #333;
-      border-radius: 10px; height: 60px; position: relative; margin-bottom: 6px; overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.2);
-    }
-    .preview-label {
-      position: absolute; bottom: 4px; left: 8px; background: rgba(0,0,0,0.65);
-      padding: 1px 8px; border-radius: 6px; font-size: 0.78rem; color: #fff;
-    }
-
-    .brush-search-input {
-      width: 100%; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--gold);
-      margin-bottom: 6px; font-family: 'Cairo', sans-serif; font-size: 0.85rem;
-    }
-
-    .brush-lib-body {
-      display: flex; flex: 1; overflow: hidden; border-radius: 10px; background: #F5F2EE; color: #222;
-      min-height: 250px; max-height: 44vh;
-    }
-    .brush-cats {
-      width: 68px; background: #1E1918; color: #ccc; display: flex; flex-direction: column;
-      align-items: center; padding: 6px 2px; gap: 6px; overflow-y: auto; font-size: 0.7rem;
-    }
-    .cat-btn {
-      width: 100%; padding: 6px 2px; text-align: center; border-radius: 8px; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-    }
-    .cat-btn.active { background: var(--burgundy); color: #fff; font-weight: 700; }
-
-    .brush-scroll-list { flex: 1; overflow-y: auto; padding: 4px; }
-    .ibis-brush-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 10px; border-bottom: 1px solid #E0D8CE; cursor: pointer;
-      position: relative; background: #FFFFFF;
-    }
-    .ibis-brush-row.active { background: #DCEEFF; }
-    .b-stroke-svg { width: 120px; height: 26px; }
-    .b-info { text-align: right; flex: 1; }
-    .b-name { font-size: 0.8rem; font-weight: 700; color: #222; display: block; }
-    .b-def-size { font-size: 0.68rem; color: #666; }
-
-    .orange-ad-lock {
-      background: #F39C12; color: #FFFFFF; border-radius: 8px; padding: 3px 7px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-size: 0.68rem; font-weight: 700; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-      margin-left: 6px;
-    }
-
-    .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; overflow-y: auto; }
-    .tool-tile {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 10px 4px; background: rgba(255,255,255,0.08); border-radius: 10px;
-      cursor: pointer; font-size: 0.85rem; gap: 3px;
-    }
-    .tool-tile.active { background: var(--gold); color: var(--burgundy-dark); font-weight: 700; }
-
-    .wheel-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    #colorWheelCanvas { border-radius: 50%; cursor: crosshair; }
-    .rgb-sliders { width: 100%; display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; }
-    .rgb-line { display: flex; align-items: center; gap: 8px; }
-    .rgb-line input { flex: 1; }
-
-    /* Rewarded Ad Overlay */
-    #adModal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 9000;
-      display: none; align-items: center; justify-content: center; padding: 20px;
-    }
-    #adModal.open { display: flex; }
-    .ad-card {
-      background: var(--cream); color: var(--burgundy); border: 2px solid var(--gold);
-      border-radius: 18px; padding: 24px; max-width: 340px; width: 100%; text-align: center;
-      font-family: 'Cairo', sans-serif;
-    }
-
-    /* ================= 3. MY GALLERY ================= */
-    .top-bar {
-      display: flex; justify-content: space-between; align-items: center; padding: 8px 14px;
-      background: var(--panel); border-bottom: 1px solid var(--border);
-    }
-    .gal-card {
-      background: var(--ivory); border: 1.5px solid var(--gold); border-radius: 14px;
-      padding: 8px; text-align: center; box-shadow: 0 4px 12px rgba(106,27,46,0.08);
-    }
-    .gal-card img { width: 100%; height: 150px; object-fit: contain; background: #fff; border-radius: 8px; }
-    .gal-actions { display: flex; gap: 4px; margin-top: 6px; justify-content: center; }
+    .spot-paint  { top: 47%; left: 7%; width: 41%; height: 22%; }
+    .spot-design { top: 47%; left: 52%; width: 41%; height: 22%; }
   </style>
 </head>
 <body>
 
-  <!-- SPLASH SCREEN (2 SECONDS) -->
+  <!-- SPLASH SCREEN -->
   <div id="splash">
-    <div class="splash-title">Artora ✒️</div>
-    <p style="font-style:italic; font-size:1.2rem; margin-top:6px;">A World of Creativity</p>
+    <div class="writing-stage">
+      <div class="splash-title">Gelora</div>
+      <svg class="classic-quill" viewBox="0 0 64 64" fill="none">
+        <path d="M54 6C40 8 24 22 16 42L10 56L13 57L20 45C36 42 50 28 54 6Z" fill="#6A1B2E"/>
+        <path d="M54 6C42 18 28 32 12 56" stroke="#C5A059" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M35 16L31 23M42 12L38 19M27 25L24 32" stroke="#FBF8F3" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p style="font-style:italic; font-size:1.2rem; margin-top:4px;">A World of Creativity</p>
     <div class="bar"><div class="fill"></div></div>
   </div>
 
-  <!-- 1. HOME SCREEN (BEIGE & BURGUNDY + PAINT & MY GALLERY) -->
-  <section id="home-screen" class="screen active">
-    <div class="home-hero-card">
-      <div class="home-logo">Artora ✒️</div>
-      <div class="home-sub">A World of Creativity</div>
-
-      <div class="two-boxes-row">
-        <div class="ornate-box" onclick="openDirectPaint()">
-          <span style="font-size:2rem;">🎨</span>
-          <span class="box-title">PAINT</span>
-          <span class="box-pill">Start Painting &rsaquo;</span>
-        </div>
-
-        <div class="ornate-box" onclick="openGallery()">
-          <span style="font-size:2rem;">🖼️</span>
-          <span class="box-title">MY GALLERY</span>
-          <span class="box-pill">Open Gallery &rsaquo;</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. IBIS PAINT STUDIO -->
-  <section id="paint-screen" class="screen">
-    <div class="ibis-header">
-      <span class="logo-script" onclick="goHomeWithAutoSave()">Artora ✒️</span>
-      <div style="display:flex; gap:6px;">
-        <button class="btn" onclick="resetZoom()">100% 🔍</button>
-        <button class="btn" onclick="saveToGallery()">💾 Save</button>
-        <button class="btn active" onclick="exportPaint()">⬇️ Export</button>
-      </div>
-    </div>
-
-    <div class="ibis-sub-bar">
-      <div style="display:flex; gap:6px;">
-        <button class="circle-burgundy" onclick="undo()" title="Undo">↩️</button>
-        <button class="circle-burgundy" onclick="redo()" title="Redo">↪️</button>
-      </div>
-      <div style="display:flex; gap:6px;">
-        <button class="circle-burgundy" onclick="clearLayer()" title="Clear">🗑️</button>
-        <button class="circle-burgundy" onclick="setTool('picker')" title="Eyedropper">💉</button>
-        <button class="circle-burgundy" onclick="toggleGrid()" title="Grid">📏</button>
-        <label class="circle-burgundy" title="Import Photo" style="cursor:pointer;">🖼️<input type="file" accept="image/*" style="display:none;" onchange="importPaintPhoto(event)"></label>
-      </div>
-    </div>
-
-    <!-- Pinch-to-Zoom Viewport -->
-    <div class="ibis-viewport" id="zoomViewport">
-      <div class="zoom-wrapper" id="zoomWrapper">
-        <div class="canvas-frame" id="paperBox"></div>
-      </div>
-    </div>
-
-    <!-- Thickness & Opacity Sliders -->
-    <div class="ibis-sliders-box">
-      <div class="ibis-s-row">
-        <span class="val" id="tVal">10</span>
-        <button class="pm-btn" onclick="stepSlider('thick', -2)">-</button>
-        <input type="range" id="thick" min="1" max="80" value="10" oninput="syncSliders()">
-        <button class="pm-btn" onclick="stepSlider('thick', 2)">+</button>
-      </div>
-      <div class="ibis-s-row">
-        <span class="val" id="aVal">100</span>
-        <button class="pm-btn" onclick="stepSlider('alpha', -5)">-</button>
-        <input type="range" id="alpha" min="5" max="100" value="100" oninput="syncSliders()">
-        <button class="pm-btn" onclick="stepSlider('alpha', 5)">+</button>
-      </div>
-    </div>
-
-    <!-- POPUP 1: 2-Column Tools -->
-    <div id="pop-tools" class="ibis-modal">
-      <div class="m-head"><span>أدوات الرسم</span><span style="cursor:pointer;" onclick="closePops()">✖</span></div>
-      <div class="two-col-grid">
-        <div class="tool-tile" onclick="setTool('transform')"><span>✥</span><span>تحويل</span></div>
-        <div class="tool-tile" onclick="setTool('wand')"><span>🪄</span><span>عصا سحرية</span></div>
-        <div class="tool-tile" onclick="setTool('lasso')"><span>⭕</span><span>لاسو</span></div>
-        <div class="tool-tile" onclick="setTool('fx')"><span>FX</span><span>مرشح</span></div>
-        <div class="tool-tile active" onclick="setTool('brush')"><span>🖌️</span><span>فرشاة</span></div>
-        <div class="tool-tile" onclick="setTool('eraser')"><span>🧽</span><span>ممحاة</span></div>
-        <div class="tool-tile" onclick="setTool('smudge')"><span>👆</span><span>تلطيخ</span></div>
-        <div class="tool-tile" onclick="setTool('blur')"><span>💧</span><span>تمويه</span></div>
-        <div class="tool-tile" onclick="setTool('gel')"><span>✨</span><span>قلم خاص</span></div>
-        <div class="tool-tile" onclick="setTool('bucket')"><span>🪣</span><span>دلو</span></div>
-        <div class="tool-tile" onclick="setTool('text')"><span>T</span><span>نص</span></div>
-        <div class="tool-tile" onclick="setTool('picker')"><span>💉</span><span>قطارة</span></div>
-      </div>
-    </div>
-
-    <!-- POPUP 2: 125+ IBIS BRUSH LIBRARY -->
-    <div id="pop-brushes" class="ibis-modal">
-      <div class="m-head">
-        <span>مكتبة الفرش (<span id="totalBrushesCount">125</span>)</span>
-        <span style="cursor:pointer;" onclick="closePops()">✖</span>
-      </div>
-
-      <div class="brush-preview-box">
-        <canvas id="previewStrokeCanvas" width="360" height="60"></canvas>
-        <div class="preview-label" id="previewBrushName">قلم رأسه لباد (صلب)</div>
-      </div>
-
-      <input type="text" class="brush-search-input" id="brushSearchBox" placeholder="ابحث عن فرشة (حبر، جواش، رصاص، رش)..." onkeyup="renderBrushesMenu()">
-
-      <div class="brush-lib-body">
-        <div class="brush-cats">
-          <div class="cat-btn active" onclick="filterBrushCat('all', this)"><span>📊</span><span>الكل</span></div>
-          <div class="cat-btn" onclick="filterBrushCat('basic', this)"><span>〰️</span><span>أساسية</span></div>
-          <div class="cat-btn" onclick="filterBrushCat('ink', this)"><span>✒️</span><span>حبر</span></div>
-          <div class="cat-btn" onclick="filterBrushCat('sketch', this)"><span>✏️</span><span>تخطيط</span></div>
-          <div class="cat-btn" onclick="filterBrushCat('art', this)"><span>🖌️</span><span>ألوان</span></div>
-          <div class="cat-btn" onclick="filterBrushCat('air', this)"><span>💨</span><span>رش</span></div>
-          <div class="cat-btn" onclick="filterBrushCat('fx', this)"><span>✨</span><span>مؤثرات</span></div>
-        </div>
-        <div class="brush-scroll-list" id="allBrushesContainer"></div>
-      </div>
-    </div>
-
-    <!-- POPUP 3: Color Wheel -->
-    <div id="pop-colors" class="ibis-modal">
-      <div class="m-head">
-        <span>اللون (<span id="hexText">#6A1B2E</span>)</span>
-        <span style="cursor:pointer;" onclick="closePops()">✖</span>
-      </div>
-      <div class="wheel-wrap">
-        <canvas id="colorWheelCanvas" width="180" height="180"></canvas>
-        <div class="rgb-sliders">
-          <div class="rgb-line"><span>R</span><input type="range" id="rRange" min="0" max="255" value="106" oninput="updateFromRGB()"><span id="rVal">106</span></div>
-          <div class="rgb-line"><span>G</span><input type="range" id="gRange" min="0" max="255" value="27" oninput="updateFromRGB()"><span id="gVal">27</span></div>
-          <div class="rgb-line"><span>B</span><input type="range" id="bRange" min="0" max="255" value="46" oninput="updateFromRGB()"><span id="bVal">46</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- POPUP 4: Layers -->
-    <div id="pop-layers" class="ibis-modal">
-      <div class="m-head">
-        <span>الطبقات</span>
-        <button class="btn" style="padding:2px 8px;" onclick="addLayer()">+ طبقة</button>
-        <span style="cursor:pointer;" onclick="closePops()">✖</span>
-      </div>
-      <div id="layersList" style="display:flex; flex-direction:column; gap:6px; overflow-y:auto;"></div>
-    </div>
-
-    <div class="ibis-footer-bar">
-      <button class="f-icon-btn" onclick="toggleEraser()">🔄</button>
-      <button class="f-icon-btn" onclick="openPop('pop-tools')">🖌️</button>
-      <div class="size-badge-circle" id="sizeBadge" onclick="openBrushLibrary()">10</div>
-      <div class="color-square-btn" id="cBox" style="background:#6A1B2E;" onclick="openPop('pop-colors')"></div>
-      <button class="f-icon-btn" onclick="openPop('pop-layers')"><span class="layer-count-box" id="layerCountBadge">1</span></button>
-      <button class="f-icon-btn" onclick="goHomeWithAutoSave()">⬅️</button>
-    </div>
-  </section>
-
-  <!-- REWARDED AD POPUP -->
-  <div id="adModal">
-    <div class="ad-card">
-      <h3 style="margin-bottom:8px;">🔒 فتح فرشة احترافية</h3>
-      <p id="adBrushName" style="font-weight:700; margin-bottom:10px;"></p>
-      <p style="font-size:0.9rem; margin-bottom:16px;">شاهد الإعلان القصير لفتح هذه الفرشاة مجانًا!</p>
-      <div id="adTimerBox" style="font-size:1.3rem; font-weight:700; color:var(--burgundy); margin-bottom:14px;">5</div>
-      <button id="claimBrushBtn" class="btn active" style="display:none; width:100%; justify-content:center;" onclick="unlockBrushAfterAd()">استخدام الفرشاة الآن ✓</button>
-    </div>
-  </div>
-
-  <!-- 3. MY GALLERY SCREEN -->
-  <section id="gallery-screen" class="screen">
-    <header class="top-bar">
-      <span class="logo-script" onclick="go('home-screen')">Artora ✒️</span>
-      <div style="display:flex; gap:6px;">
-        <button class="btn" onclick="startFreshCanvas()">+ رسمة جديدة</button>
-        <button class="btn active" onclick="go('home-screen')">Home</button>
-      </div>
-    </header>
-    <div id="galGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:12px; padding:16px;"></div>
+  <!-- HOME SCREEN -->
+  <section id="home-screen">
+    <div class="hotspot spot-paint" onclick="alert('جاهز للمرحلة الثانية: استوديو الرسم Paint!')" title="Paint"></div>
+    <div class="hotspot spot-design" onclick="alert('جاهز للمرحلة الثالثة: استوديو التصميم Design!')" title="Design"></div>
   </section>
 
   <script>
-    /* ================= SPLASH & AUTO-RESUME SESSION ================= */
     window.addEventListener('load', () => {
-      drawColorWheel();
-      build125Brushes();
-
-      // Check if user left in the middle of a drawing
-      const savedSession = localStorage.getItem('artora_active_session');
       setTimeout(() => {
         document.getElementById('splash').classList.add('hide');
-        if (savedSession) {
-          openDirectPaint(true); // Resume right where user left off!
-        }
       }, 2000);
     });
-
-    function go(id) {
-      closePops();
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-    }
-    function goHomeWithAutoSave() {
-      autoSaveSession();
-      localStorage.removeItem('artora_active_session'); // Clear active flag so Home shows next time if user explicitly exited
-      go('home-screen');
-    }
-    function openPop(id) {
-      const el = document.getElementById(id);
-      const vis = el.classList.contains('open');
-      closePops();
-      if (!vis) el.classList.add('open');
-    }
-    function closePops() { document.querySelectorAll('.ibis-modal').forEach(p => p.classList.remove('open')); }
-
-    /* ================= PINCH TO ZOOM & PAN ================= */
-    let scale = 1, panX = 0, panY = 0, initialDist = 0, initialScale = 1, lastPanX = 0, lastPanY = 0;
-    const viewport = document.getElementById('zoomViewport');
-    const wrapper = document.getElementById('zoomWrapper');
-    function updateTransform() { wrapper.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`; }
-    function resetZoom() { scale = 1; panX = 0; panY = 0; updateTransform(); }
-
-    viewport.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 2) {
-        initialDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-        initialScale = scale;
-        lastPanX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - panX;
-        lastPanY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - panY;
-      }
-    }, { passive: false });
-
-    viewport.addEventListener('touchmove', (e) => {
-      if (e.touches.length === 2) {
-        e.preventDefault();
-        const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-        scale = Math.min(Math.max(0.5, initialScale * (dist / initialDist)), 4);
-        panX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - lastPanX;
-        panY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - lastPanY;
-        updateTransform();
-      }
-    }, { passive: false });
-
-    /* ================= GENERATE 125 PROFESSIONAL BRUSHES ================= */
-    const brushLibrary = [];
-    function build125Brushes() {
-      const baseTemplates = [
-        { name: 'قلم حبر (قاسي)', cat: 'ink', defSize: 6.0, cap: 'round', alpha: 1, blur: 0, grain: false, locked: false },
-        { name: 'قلم رأسه لباد (طري)', cat: 'basic', defSize: 8.0, cap: 'round', alpha: 0.9, blur: 0, grain: false, locked: false },
-        { name: 'قلم رأسه لباد (صلب)', cat: 'basic', defSize: 18.8, cap: 'round', alpha: 1, blur: 0, grain: false, locked: false },
-        { name: 'قلم رصاص خشن للتخطيط', cat: 'sketch', defSize: 4.5, cap: 'round', alpha: 0.85, blur: 0, grain: true, locked: false },
-        { name: 'مسدس رش (عادي)', cat: 'air', defSize: 45.0, cap: 'round', alpha: 0.35, blur: 14, grain: false, locked: false }
-      ];
-      baseTemplates.forEach((b, idx) => brushLibrary.push({ id: 'free-' + idx, ...b }));
-
-      const prefixes = [
-        { p: 'قلم حبر سائل', cat: 'ink', cap: 'round', alpha: 0.95, blur: 1, grain: false },
-        { p: 'قلم كاليجرافي مشطوف', cat: 'ink', cap: 'butt', alpha: 1, blur: 0, grain: false },
-        { p: 'قلم تحديد مانغا', cat: 'ink', cap: 'round', alpha: 1, blur: 0, grain: false },
-        { p: 'فرشاة جواش معتمة', cat: 'art', cap: 'butt', alpha: 0.98, blur: 0, grain: false },
-        { p: 'فرشاة إمباستو مسطحة', cat: 'art', cap: 'square', alpha: 0.95, blur: 0, grain: false },
-        { p: 'فرشاة ألوان مائية', cat: 'art', cap: 'round', alpha: 0.25, blur: 9, grain: false },
-        { p: 'فرشاة ألوان زيتية', cat: 'art', cap: 'square', alpha: 0.9, blur: 1, grain: true },
-        { p: 'قلم ألوان شمع حبيبي', cat: 'sketch', cap: 'round', alpha: 0.85, blur: 0, grain: true },
-        { p: 'طباشير باستيل ناعم', cat: 'sketch', cap: 'round', alpha: 0.75, blur: 2, grain: true },
-        { p: 'قلم فحم تظليل', cat: 'sketch', cap: 'round', alpha: 0.8, blur: 1, grain: true },
-        { p: 'قلم يبهت تدريجياً', cat: 'basic', cap: 'round', alpha: 0.5, blur: 2, grain: false },
-        { p: 'ماركر تحديد عريض', cat: 'basic', cap: 'butt', alpha: 0.45, blur: 0, grain: false },
-        { p: 'مسدس رش ضبابي', cat: 'air', cap: 'round', alpha: 0.22, blur: 18, grain: false },
-        { p: 'فرشاة إضاءة ونجوم', cat: 'fx', cap: 'round', alpha: 0.9, blur: 4, grain: true },
-        { p: 'فرشاة تنقيط وزخرفة', cat: 'fx', cap: 'round', alpha: 0.95, blur: 0, grain: true }
-      ];
-
-      const variants = ['رفيع (1)', 'متوسط (2)', 'عريض (3)', 'احترافي (4)', 'ناعم (5)', 'خشن (6)', 'مزدوج (7)', 'فائق الدقة (8)'];
-      let count = 6;
-      prefixes.forEach(pref => {
-        variants.forEach((v, vIdx) => {
-          brushLibrary.push({
-            id: 'pro-' + count,
-            name: `${pref.p} - ${v}`,
-            cat: pref.cat,
-            defSize: Math.round((vIdx + 1) * 4.5 * 10) / 10,
-            cap: pref.cap,
-            alpha: pref.alpha,
-            blur: pref.blur,
-            grain: pref.grain,
-            locked: true
-          });
-          count++;
-        });
-      });
-      currentBrush = brushLibrary[2];
-    }
-
-    let currentBrush = null, activeCat = 'all', pendingBrush = null, adInterval = null;
-
-    function openBrushLibrary() {
-      openPop('pop-brushes');
-      renderBrushesMenu();
-      drawLiveBrushPreview();
-    }
-
-    function filterBrushCat(cat, el) {
-      activeCat = cat;
-      document.querySelectorAll('.cat-btn').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
-      renderBrushesMenu();
-    }
-
-    function drawLiveBrushPreview() {
-      const cvs = document.getElementById('previewStrokeCanvas');
-      const ctx = cvs.getContext('2d');
-      ctx.clearRect(0, 0, cvs.width, cvs.height);
-      document.getElementById('previewBrushName').innerText = currentBrush.name;
-
-      ctx.strokeStyle = color;
-      ctx.lineWidth = Math.min(22, Math.max(3, currentBrush.defSize * 0.55));
-      ctx.lineCap = currentBrush.cap;
-      ctx.globalAlpha = currentBrush.alpha;
-      ctx.shadowBlur = currentBrush.blur * 0.4;
-      ctx.shadowColor = color;
-
-      ctx.beginPath();
-      ctx.moveTo(25, 40);
-      ctx.bezierCurveTo(110, 8, 230, 52, 335, 20);
-      ctx.stroke();
-    }
-
-    function renderBrushesMenu() {
-      const box = document.getElementById('allBrushesContainer');
-      const searchQ = (document.getElementById('brushSearchBox').value || '').trim().toLowerCase();
-      box.innerHTML = '';
-
-      let filtered = activeCat === 'all' ? brushLibrary : brushLibrary.filter(b => b.cat === activeCat);
-      if (searchQ) filtered = filtered.filter(b => b.name.toLowerCase().includes(searchQ));
-
-      document.getElementById('totalBrushesCount').innerText = brushLibrary.length;
-
-      filtered.forEach(b => {
-        const row = document.createElement('div');
-        row.className = 'ibis-brush-row' + (currentBrush.id === b.id ? ' active' : '');
-        const strokeWidth = Math.min(13, Math.max(2, b.defSize * 0.3));
-        const dash = b.grain ? 'stroke-dasharray="2,2"' : '';
-
-        row.innerHTML = `
-          ${b.locked ? '<div class="orange-ad-lock"><span>🔒</span><span>Ad</span></div>' : '<div style="width:34px; text-align:center; color:#6A1B2E; font-weight:700;">✓</div>'}
-          <svg class="b-stroke-svg" viewBox="0 0 120 26">
-            <path d="M8,17 Q42,5 70,17 T112,11" fill="none" stroke="#222" stroke-width="${strokeWidth}" stroke-linecap="${b.cap}" opacity="${b.alpha}" ${dash}/>
-          </svg>
-          <div class="b-info">
-            <span class="b-name">${b.name}</span>
-            <span class="b-def-size">${b.defSize}</span>
-          </div>
-        `;
-
-        row.onclick = () => {
-          if (b.locked) {
-            triggerRewardedAd(b);
-          } else {
-            currentBrush = b;
-            tool = 'brush';
-            document.getElementById('thick').value = Math.round(b.defSize);
-            syncSliders();
-            drawLiveBrushPreview();
-            renderBrushesMenu();
-          }
-        };
-        box.appendChild(row);
-      });
-    }
-
-    function triggerRewardedAd(brushObj) {
-      pendingBrush = brushObj;
-      closePops();
-      document.getElementById('adBrushName').innerText = brushObj.name;
-      document.getElementById('claimBrushBtn').style.display = 'none';
-      const timerEl = document.getElementById('adTimerBox');
-      let sec = 5;
-      timerEl.innerText = `جاري عرض الإعلان... (${sec})`;
-      document.getElementById('adModal').classList.add('open');
-
-      clearInterval(adInterval);
-      adInterval = setInterval(() => {
-        sec--;
-        if (sec > 0) {
-          timerEl.innerText = `جاري عرض الإعلان... (${sec})`;
-        } else {
-          clearInterval(adInterval);
-          timerEl.innerText = 'تم فتح الفرشاة بنجاح!';
-          document.getElementById('claimBrushBtn').style.display = 'inline-flex';
-        }
-      }, 1000);
-    }
-
-    function unlockBrushAfterAd() {
-      if (pendingBrush) {
-        pendingBrush.locked = false;
-        currentBrush = pendingBrush;
-        tool = 'brush';
-        document.getElementById('thick').value = Math.round(pendingBrush.defSize);
-        syncSliders();
-      }
-      document.getElementById('adModal').classList.remove('open');
-      openBrushLibrary();
-    }
-
-    /* ================= PAINT ENGINE & PERSISTENT AUTO-SAVE ================= */
-    let layers = [], curL = 0, tool = 'brush', color = '#6A1B2E', isDraw = false, redoArr = [];
-
-    function openDirectPaint(isAutoResume = false) {
-      go('paint-screen');
-      resetZoom();
-      if (layers.length === 0) {
-        addLayer('طبقة 1');
-        const savedData = localStorage.getItem('artora_autosave_canvas');
-        if (savedData) {
-          const img = new Image();
-          img.onload = () => layers[0].ctx.drawImage(img, 0, 0);
-          img.src = savedData;
-        }
-      }
-      localStorage.setItem('artora_active_session', 'true');
-    }
-
-    function startFreshCanvas() {
-      localStorage.removeItem('artora_autosave_canvas');
-      document.getElementById('paperBox').innerHTML = '';
-      layers = [];
-      openDirectPaint();
-    }
-
-    function autoSaveSession() {
-      if (layers.length > 0) {
-        localStorage.setItem('artora_autosave_canvas', getPaintImg());
-        localStorage.setItem('artora_active_session', 'true');
-      }
-    }
-
-    function stepSlider(id, delta) {
-      const el = document.getElementById(id);
-      el.value = Math.min(Math.max(parseInt(el.min), parseInt(el.value) + delta), parseInt(el.max));
-      syncSliders();
-    }
-    function syncSliders() {
-      const t = document.getElementById('thick').value;
-      const a = document.getElementById('alpha').value;
-      document.getElementById('tVal').innerText = t;
-      document.getElementById('sizeBadge').innerText = t;
-      document.getElementById('aVal').innerText = a;
-    }
-
-    function addLayer(title) {
-      const box = document.getElementById('paperBox');
-      const cvs = document.createElement('canvas');
-      cvs.width = 340; cvs.height = 460; cvs.className = 'p-layer';
-      box.appendChild(cvs);
-      layers.push({ name: title || 'طبقة ' + (layers.length + 1), cvs, ctx: cvs.getContext('2d'), vis: true, undo: [] });
-      curL = layers.length - 1;
-      document.getElementById('layerCountBadge').innerText = layers.length;
-      bindDraw(cvs);
-      renderLayers();
-    }
-
-    function renderLayers() {
-      const el = document.getElementById('layersList');
-      el.innerHTML = '';
-      [...layers].reverse().forEach((l, ri) => {
-        const i = layers.length - 1 - ri;
-        const d = document.createElement('div');
-        d.style.cssText = `display:flex; justify-content:space-between; padding:8px 10px; border-radius:10px; background:${i===curL?'#C5A059':'rgba(255,255,255,0.1)'}; color:${i===curL?'#4A111F':'#fff'}; font-weight:700; cursor:pointer;`;
-        d.innerHTML = `<span onclick="curL=${i}; renderLayers();">${l.name}</span><span onclick="togVis(${i})">${l.vis?'👁️':'🚫'}</span>`;
-        el.appendChild(d);
-      });
-    }
-    function togVis(i) { layers[i].vis = !layers[i].vis; layers[i].cvs.style.display = layers[i].vis ? 'block' : 'none'; renderLayers(); }
-
-    function setTool(t) {
-      tool = t;
-      closePops();
-      if (t === 'text') {
-        const txt = prompt('اكتب النص:');
-        if (txt) {
-          const L = layers[curL]; L.undo.push(L.cvs.toDataURL());
-          L.ctx.font = 'bold 26px Cairo, sans-serif'; L.ctx.fillStyle = color; L.ctx.fillText(txt, 80, 200);
-          autoSaveSession();
-        }
-      }
-    }
-    function toggleEraser() { tool = tool === 'eraser' ? 'brush' : 'eraser'; }
-    function toggleGrid() {
-      const b = document.getElementById('paperBox');
-      b.style.backgroundImage = b.style.backgroundImage ? '' : 'linear-gradient(to right, rgba(106,27,46,0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(106,27,46,0.15) 1px, transparent 1px)';
-      b.style.backgroundSize = '25px 25px';
-    }
-    function importPaintPhoto(e) {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          const L = layers[curL]; L.undo.push(L.cvs.toDataURL());
-          L.ctx.drawImage(img, 20, 20, 300, 300);
-          autoSaveSession();
-        };
-        img.src = ev.target.result;
-      };
-      r.readAsDataURL(f);
-    }
-
-    function bindDraw(cvs) {
-      const pos = (e) => {
-        const r = cvs.getBoundingClientRect();
-        const cx = e.touches ? e.touches[0].clientX : e.clientX;
-        const cy = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: (cx - r.left) * (cvs.width / r.width), y: (cy - r.top) * (cvs.height / r.height) };
-      };
-      const down = (e) => {
-        if (e.touches && e.touches.length > 1) return;
-        e.preventDefault();
-        const L = layers[curL]; if (!L || !L.vis) return;
-        const p = pos(e);
-        if (tool === 'picker') {
-          const d = L.ctx.getImageData(p.x, p.y, 1, 1).data;
-          if (d[3] > 0) applyColor(d[0], d[1], d[2]);
-          tool = 'brush'; return;
-        }
-        if (tool === 'bucket') {
-          L.undo.push(L.cvs.toDataURL()); L.ctx.fillStyle = color;
-          L.ctx.globalAlpha = document.getElementById('alpha').value / 100;
-          L.ctx.fillRect(0, 0, cvs.width, cvs.height);
-          autoSaveSession();
-          return;
-        }
-        L.undo.push(L.cvs.toDataURL()); if (L.undo.length > 15) L.undo.shift();
-        redoArr = []; isDraw = true; L.ctx.beginPath(); L.ctx.moveTo(p.x, p.y);
-      };
-      const move = (e) => {
-        if (!isDraw || (e.touches && e.touches.length > 1)) return;
-        e.preventDefault();
-        const L = layers[curL], ctx = L.ctx, p = pos(e);
-        const sz = parseInt(document.getElementById('thick').value);
-        const al = parseInt(document.getElementById('alpha').value) / 100;
-
-        if (tool === 'eraser') {
-          ctx.globalCompositeOperation = 'destination-out'; ctx.globalAlpha = 1; ctx.lineWidth = sz; ctx.lineCap = 'round'; ctx.shadowBlur = 0;
-          ctx.lineTo(p.x, p.y); ctx.stroke();
-        } else if (tool === 'smudge' || tool === 'blur') {
-          ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = color; ctx.globalAlpha = 0.08;
-          ctx.lineWidth = sz * 1.4; ctx.lineCap = 'round'; ctx.shadowBlur = sz * 0.9; ctx.shadowColor = color;
-          ctx.lineTo(p.x, p.y); ctx.stroke();
-        } else if (tool === 'gel') {
-          ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = color; ctx.globalAlpha = 1;
-          ctx.lineWidth = Math.max(2, sz * 0.25); ctx.lineCap = 'round'; ctx.shadowBlur = 0;
-          ctx.lineTo(p.x, p.y); ctx.stroke();
-        } else {
-          ctx.globalCompositeOperation = 'source-over';
-          ctx.strokeStyle = color; ctx.fillStyle = color;
-          ctx.lineCap = currentBrush.cap || 'round';
-          ctx.globalAlpha = al * currentBrush.alpha;
-          ctx.shadowBlur = currentBrush.blur;
-          ctx.shadowColor = color;
-
-          if (currentBrush.grain) {
-            for (let i = 0; i < 16; i++) {
-              ctx.fillRect(p.x + (Math.random() - 0.5) * sz, p.y + (Math.random() - 0.5) * sz, 2, 2);
-            }
-          } else {
-            ctx.lineWidth = sz;
-            ctx.lineTo(p.x, p.y);
-            ctx.stroke();
-          }
-        }
-        ctx.beginPath(); ctx.moveTo(p.x, p.y);
-      };
-      const up = () => {
-        if (isDraw) {
-          isDraw = false;
-          autoSaveSession(); // Auto-save after every stroke!
-        }
-      };
-      cvs.addEventListener('mousedown', down); cvs.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
-      cvs.addEventListener('touchstart', down, { passive: false }); cvs.addEventListener('touchmove', move, { passive: false }); cvs.addEventListener('touchend', up);
-    }
-
-    function undo() {
-      const L = layers[curL];
-      if (L && L.undo.length) {
-        redoArr.push(L.cvs.toDataURL());
-        const img = new Image(); img.src = L.undo.pop();
-        img.onload = () => { L.ctx.clearRect(0, 0, 340, 460); L.ctx.drawImage(img, 0, 0); autoSaveSession(); };
-      }
-    }
-    function redo() {
-      const L = layers[curL];
-      if (L && redoArr.length) {
-        L.undo.push(L.cvs.toDataURL());
-        const img = new Image(); img.src = redoArr.pop();
-        img.onload = () => { L.ctx.clearRect(0, 0, 340, 460); L.ctx.drawImage(img, 0, 0); autoSaveSession(); };
-      }
-    }
-    function clearLayer() { const L = layers[curL]; if (L) { L.undo.push(L.cvs.toDataURL()); L.ctx.clearRect(0, 0, 340, 460); autoSaveSession(); } }
-    function getPaintImg() {
-      const out = document.createElement('canvas'); out.width = 340; out.height = 460;
-      const c = out.getContext('2d'); c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, 340, 460);
-      layers.forEach(l => { if (l.vis) c.drawImage(l.cvs, 0, 0); });
-      return out.toDataURL('image/png');
-    }
-    function exportPaint() { const a = document.createElement('a'); a.download = 'ARTORA-Paint.png'; a.href = getPaintImg(); a.click(); }
-
-    /* ================= COLOR WHEEL ================= */
-    function drawColorWheel() {
-      const cvs = document.getElementById('colorWheelCanvas');
-      const ctx = cvs.getContext('2d');
-      const r = cvs.width / 2;
-      for (let angle = 0; angle < 360; angle++) {
-        const start = (angle - 1) * Math.PI / 180;
-        const end = (angle + 1) * Math.PI / 180;
-        ctx.beginPath(); ctx.moveTo(r, r); ctx.arc(r, r, r, start, end); ctx.closePath();
-        const grad = ctx.createRadialGradient(r, r, 0, r, r, r);
-        grad.addColorStop(0, '#FFFFFF'); grad.addColorStop(1, `hsl(${angle}, 100%, 50%)`);
-        ctx.fillStyle = grad; ctx.fill();
-      }
-      const pick = (e) => {
-        const rect = cvs.getBoundingClientRect();
-        const cx = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
-        const cy = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
-        const d = ctx.getImageData(cx, cy, 1, 1).data;
-        if (d[3] > 0) applyColor(d[0], d[1], d[2]);
-      };
-      cvs.addEventListener('mousedown', pick); cvs.addEventListener('touchstart', pick);
-    }
-    function updateFromRGB() {
-      applyColor(parseInt(document.getElementById('rRange').value), parseInt(document.getElementById('gRange').value), parseInt(document.getElementById('bRange').value));
-    }
-    function applyColor(r, g, b) {
-      document.getElementById('rRange').value = r; document.getElementById('rVal').innerText = r;
-      document.getElementById('gRange').value = g; document.getElementById('gVal').innerText = g;
-      document.getElementById('bRange').value = b; document.getElementById('bVal').innerText = b;
-      const hex = '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
-      color = hex;
-      document.getElementById('hexText').innerText = hex;
-      document.getElementById('cBox').style.background = hex;
-      if (tool === 'eraser' || tool === 'picker') tool = 'brush';
-    }
-
-    /* ================= MY GALLERY (SAVE, RE-EDIT, DOWNLOAD, DELETE) ================= */
-    function saveToGallery() {
-      const img = getPaintImg();
-      const arr = JSON.parse(localStorage.getItem('artora_gal') || '[]');
-      arr.unshift({ id: Date.now(), date: new Date().toLocaleDateString(), img });
-      localStorage.setItem('artora_gal', JSON.stringify(arr));
-      autoSaveSession();
-      alert('تم حفظ اللوحة في معرضي!');
-    }
-
-    function openGallery() {
-      go('gallery-screen');
-      const g = document.getElementById('galGrid');
-      const arr = JSON.parse(localStorage.getItem('artora_gal') || '[]');
-      if (!arr.length) {
-        g.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:30px; font-size:1.1rem;">لا توجد لوحات محفوظة بعد. ابدأ الرسم الآن!</p>';
-        return;
-      }
-      g.innerHTML = arr.map((it, idx) => `
-        <div class="gal-card">
-          <img src="${it.img}" onclick="loadDrawingFromGallery(${idx})" style="cursor:pointer;" title="اضغط لإكمال الرسم">
-          <p style="font-weight:700; font-size:0.85rem; margin-top:4px;">${it.date}</p>
-          <div class="gal-actions">
-            <button class="btn active" style="padding:3px 8px; font-size:0.75rem;" onclick="loadDrawingFromGallery(${idx})">✏️ تعديل</button>
-            <button class="btn" style="padding:3px 8px; font-size:0.75rem;" onclick="deleteFromGallery(${idx})">🗑️</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function loadDrawingFromGallery(idx) {
-      const arr = JSON.parse(localStorage.getItem('artora_gal') || '[]');
-      if (!arr[idx]) return;
-      localStorage.setItem('artora_autosave_canvas', arr[idx].img);
-      document.getElementById('paperBox').innerHTML = '';
-      layers = [];
-      openDirectPaint();
-    }
-
-    function deleteFromGallery(idx) {
-      const arr = JSON.parse(localStorage.getItem('artora_gal') || '[]');
-      arr.splice(idx, 1);
-      localStorage.setItem('artora_gal', JSON.stringify(arr));
-      openGallery();
-    }
   </script>
 </body>
 </html>
